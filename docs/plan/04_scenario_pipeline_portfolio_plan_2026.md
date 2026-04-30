@@ -18,4 +18,13 @@
 | 2026-07-12~2026-07-15 | 국내 3 | 상품 리뷰/VOC 감성 분석 + RAG | AI Hub 상품 리뷰 데이터 | 리뷰 원문 수집, 텍스트 정제, 카테고리·상품 기준 Silver 데이터 생성, 감성 분류 모델, 이슈 키워드 추출, embedding 생성, vector DB 적재, RAG 기반 VOC 검색 Q&A | sentiment result table, VOC issue summary, RAG Q&A demo |
 | 2026-07-16~2026-07-19 | 공통 정리 | 6회 실습 템플릿 통일 | 전체 | 공통 repo 구조, Docker 실행 방식, Airflow DAG 패턴, 모델 평가 리포트, 데이터 품질 체크리스트, 제안서용 ROI 해석을 하나의 템플릿으로 정리 | portfolio template, 공통 README, 제안서 연결 문구 |
 
+## 작업 브랜치 운영안
+
+| 주차 | 작업 범위 | 브랜치 |
+|------|-----------|--------|
+| Week 1 | Online Retail, Instacart 기반 커머스 시나리오 기초 구축 | `scenario/week1-commerce-foundation` |
+| Week 2 | NYC TLC, Korea Post 기반 수요·물류 시나리오 구축 | `scenario/week2-demand-logistics` |
+| Week 3 | Seoul 상권, VOC/RAG 기반 시장·고객 AI 시나리오 구축 | `scenario/week3-market-voc-ai` |
+| Week 4 | 전체 포트폴리오 패키징, 템플릿, 리포트, 제안서 정리 | `scenario/week4-portfolio-packaging` |
+
 각 실습은 최종 산출물의 형식을 통일한다. GitHub에는 데이터 파이프라인 구조, 실행 방법, 모델 평가 결과, 예측 결과 저장 구조를 정리하고, 블로그에는 비즈니스 문제 정의와 ROI 관점의 해석을 작성한다. 제안서 템플릿에는 "이 사례를 고객사 데이터에 적용하면 어떤 운영 지표를 개선할 수 있는가"를 연결한다.
