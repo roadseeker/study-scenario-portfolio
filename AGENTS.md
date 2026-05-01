@@ -1,6 +1,6 @@
 # AGENTS.md - Data-to-AI Consulting Portfolio Lab
 
-This file provides repository guidance for Codex-style coding agents working in `C:\study\study-scenario-portfolio`.
+This file provides repository guidance for Codex-style coding agents working in `C:\Users\roadseeker\study\study-scenario-portfolio`.
 
 ## Project Purpose
 
@@ -19,6 +19,24 @@ Each scenario should practice the full consulting workflow:
 `customer problem framing -> source data understanding -> data collection -> data quality validation -> Bronze/Silver/Gold modeling -> feature generation -> model training or analytical method -> prediction/result storage -> API or dashboard serving -> operational report -> proposal-ready business interpretation`
 
 The final outcome should prove that the practitioner can help real customers solve business problems with data pipelines and AI/ML systems, not merely write isolated code.
+
+## Repository Root and Reference Projects
+
+- This project's root folder is `study-scenario-portfolio`.
+- The local root path is `C:\Users\roadseeker\study\study-scenario-portfolio`.
+- Interpret relative paths such as `projects/`, `docs/`, and `templates/` from this root.
+- Reference data pipeline project: `C:\Users\roadseeker\study\study-data-pipeline`.
+- Reference ML pipeline project: `C:\Users\roadseeker\study\study-ml-pipeline`.
+
+The core consulting learning thesis is: **good AI/ML requires a reliable data pipeline first**.
+
+Therefore, every portfolio scenario should treat the `study-data-pipeline` infrastructure as the default data foundation, not an optional later-stage add-on. Kafka, Flink, NiFi, Spark, Delta Lake, Airflow, PostgreSQL, and Redis are the standard reference infrastructure for data collection, cleaning, transformation, loading, validation, orchestration, and serving support.
+
+Default data-to-AI flow:
+
+`source data -> NiFi ingest/routing -> Kafka topic/replay -> Flink streaming validation/enrichment -> Spark/Delta Bronze/Silver/Gold -> feature dataset -> AI/ML model -> prediction/recommendation/forecast/sentiment output -> API/report/dashboard`
+
+`study-scenario-portfolio` owns scenario code, docs, reports, proposal language, and stakeholder-facing deliverables. `study-data-pipeline` provides the reusable infrastructure environment. `study-ml-pipeline` provides reference patterns for training, evaluation, model artifacts, scoring, and serving.
 
 ## Current Working Context
 
@@ -92,7 +110,7 @@ When moving or creating documents, first present the proposed change, reason, an
 - Treat docs as first-class deliverables.
 - Maintain consistency between plans, READMEs, schemas, scripts, reports, demos, and proposal language.
 - Avoid introducing later-stage complexity before the scenario needs it.
-- Do not assume Docker, Airflow, MLflow, FastAPI, vector DB, dashboard, or RAG assets already exist unless the repository state shows they have been implemented.
+- Do not assume Docker, Airflow, MLflow, FastAPI, vector DB, dashboard, or RAG assets already exist inside this repository unless the repository state shows they have been implemented. For data pipeline infrastructure, prefer reusing or referencing `study-data-pipeline` rather than duplicating it here.
 - Preserve the Apache open-source and Python-first positioning unless the user explicitly chooses another stack.
 
 ## Documentation Standards
@@ -122,8 +140,14 @@ Each scenario should be understandable to both technical reviewers and business 
 
 - Python is the default language for data preparation, validation, feature generation, modeling, and reporting.
 - Use SQL where it clarifies data modeling, marts, lineage, or validation.
-- Use Docker Compose only when it helps make a scenario reproducible.
-- Use Airflow DAGs only when orchestration is part of the scenario deliverable.
+- Every scenario should have a data-pipeline-first target architecture using NiFi, Kafka, Flink, Spark/Delta, Airflow, PostgreSQL, and Redis from `study-data-pipeline`.
+- Use NiFi as the default pattern for source collection, file/API polling, routing, provenance, and ingestion audit.
+- Use Kafka as the default event backbone for replayable ingestion, decoupling, lineage, and scenario-specific topics.
+- Use Flink as the default streaming layer for validation, cleansing, enrichment, near-real-time aggregates, and stream-derived features.
+- Use Spark/Delta as the default batch/lakehouse layer for Bronze/Silver/Gold modeling, historical feature generation, and large-scale transformations.
+- Use Airflow as the default orchestration layer for scenario pipelines, including data collection, transformation, validation, model scoring, and report generation.
+- Use PostgreSQL/Redis as serving support when marts, feature cache, API lookup, or dashboard query patterns are needed.
+- Pandas/CSV scripts are allowed as quick local fallback or unit-level learning aids, but the portfolio-grade completion path should connect to the data pipeline infrastructure.
 - Use scikit-learn-compatible patterns for baseline ML unless a scenario explicitly calls for another framework.
 - Use FastAPI or Streamlit only when API or dashboard serving is part of the scenario deliverable.
 - Use RAG tooling only for the VOC sentiment + RAG scenario or when explicitly introduced by the user.
@@ -158,6 +182,7 @@ For data pipeline work:
 - document source systems, ingestion method, schema assumptions, validation rules, and retry or backfill expectations
 - distinguish full load, incremental load, CDC, and batch refresh patterns when relevant
 - make data quality checks explicit and business-readable
+- define the scenario's NiFi flow, Kafka topic contract, Flink validation/enrichment responsibility, Spark/Delta Bronze/Silver/Gold tables, Airflow DAG boundary, and serving storage target
 
 For ML scenarios:
 
@@ -171,13 +196,16 @@ For recommendation, forecasting, segmentation, and RAG scenarios, document the b
 
 ## Tech Stack Notes
 
-Use tools according to scenario needs, not as mandatory checklist items.
+Use the data-pipeline-first stack as the default architecture for every scenario. Individual implementation steps may start with a local fallback for learning speed, but the consulting-grade target should show how the scenario runs on the shared pipeline infrastructure.
 
 | Layer | Preferred Tools |
 |-------|-----------------|
-| Data processing | Python, pandas, SQL, Spark when scale or learning objective requires it |
-| Storage and marts | local CSV/parquet, PostgreSQL, Delta-style layouts when relevant |
-| Pipeline orchestration | scripts first, Airflow when orchestration is part of the deliverable |
+| Source collection | NiFi for file/API/DB ingestion, routing, provenance, and audit |
+| Event backbone | Kafka topics for replayable ingestion, decoupling, and lineage |
+| Streaming processing | Flink for validation, enrichment, stream aggregates, and near-real-time features |
+| Batch/lakehouse processing | Spark, Python, SQL, Delta Lake for Bronze/Silver/Gold and historical features |
+| Storage and marts | Delta-style lakehouse layouts, PostgreSQL, local CSV/parquet for fallback |
+| Pipeline orchestration | Airflow DAGs as the standard scenario orchestration target; scripts for local fallback |
 | Data quality | explicit validation scripts, schema checks, quality reports |
 | ML and analytics | scikit-learn baselines, task-appropriate forecasting/recommendation methods |
 | Experiment tracking | MLflow when model lineage is part of the scenario |
