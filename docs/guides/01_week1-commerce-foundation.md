@@ -1,4 +1,4 @@
-# Week 1: 해외 커머스 시나리오 — 6일 컨설팅 사이클
+# Week 1: Commerce Growth AI — CRM 우선순위와 개인화 추천
 
 **기간**: 6일 (학습자 페이스 조정 가능, 풀타임 기준 약 48시간)
 **주제**: 거래·장바구니 공개 데이터셋 2건을 이용해 모호한 고객 요구사항을 데이터·AI/ML 운영형 산출물로 전환하는 컨설팅 사이클을 두 번 반복한다.
@@ -9,16 +9,16 @@
 
 ## Week 1을 6일로 보는 이유
 
-기존 Week 1은 두 시나리오(Online Retail, Instacart)를 Day 1~5에 섞어두었다. 그러나 컨설팅 학습의 본질은 한 시나리오를 끝까지 완주하는 사이클을 반복 체득하는 것이다. 이 가이드는 1주를 6일로 보고 시나리오 두 건을 각각 3일로 분리해, 같은 사이클을 두 번 굴려본다.
+기존 Week 1은 두 시나리오(Online Retail, Instacart)를 Day 1~5에 섞어두었다. 그러나 컨설팅 학습의 본질은 한 시나리오를 끝까지 완주하는 사이클을 반복 체득하는 것이다. 이 가이드는 1주를 6일로 보고 CRM 우선순위와 추천 개인화 시나리오를 각각 3일로 분리해, 같은 사이클을 두 번 굴려본다.
 
 | 일차 | 시나리오 | 주제 | 핵심 산출물 |
 |------|---------|------|-----------|
-| Day 1 | Online Retail | 모호한 요구사항을 제안과 개념설계로 전환 | customer_view, project_brief, proposal, concept_design |
-| Day 2 | Online Retail | 데이터 파이프라인 end-to-end 구현 | bronze/silver/gold/features 적재, 품질 검증 |
-| Day 3 | Online Retail | 점수·우선순위·운영 사이클 end-to-end 구현 | rebuy_score, priority_queue, feedback loop, 임원 리포트 |
-| Day 4 | Instacart | 모호한 요구사항을 제안과 개념설계로 전환 | customer_view, project_brief, proposal, concept_design |
-| Day 5 | Instacart | 데이터 파이프라인 end-to-end 구현 | bronze/silver fact·dim, basket·affinity mart |
-| Day 6 | Instacart | 추천·우선순위·운영 사이클 end-to-end 구현 | recommendation, priority_queue, query API 초안, feedback |
+| Day 1 | CRM Analytics & Campaign Prioritization | 모호한 요구사항을 제안과 개념설계로 전환 | customer_view, project_brief, proposal, concept_design |
+| Day 2 | CRM Analytics & Campaign Prioritization | 데이터 파이프라인 end-to-end 구현 | bronze/silver/gold/features 적재, 품질 검증 |
+| Day 3 | CRM Analytics & Campaign Prioritization | 점수·우선순위·운영 사이클 end-to-end 구현 | rebuy_score, priority_queue, feedback loop, 임원 리포트 |
+| Day 4 | Recommendation Pipeline & Personalization Serving | 모호한 요구사항을 제안과 개념설계로 전환 | customer_view, project_brief, proposal, concept_design |
+| Day 5 | Recommendation Pipeline & Personalization Serving | 데이터 파이프라인 end-to-end 구현 | bronze/silver fact·dim, basket·affinity mart |
+| Day 6 | Recommendation Pipeline & Personalization Serving | 추천·우선순위·운영 사이클 end-to-end 구현 | recommendation, priority_queue, query API 초안, feedback |
 
 각 시나리오의 Day 1과 Day 4는 코드가 거의 없는 컨설팅 산출물 작성일이고, Day 2~3과 Day 5~6은 그 컨설팅 산출물을 실행 가능한 코드와 데이터로 옮기는 구현일이다. 두 시나리오는 산출물 컬럼·인터페이스·운영 사이클을 동일한 계약(`management_priority_queue`, `action_feedback`)으로 맞춰 학습 자산이 누적되도록 한다.
 
@@ -37,19 +37,32 @@
 
 ## 산출물 목록
 
-### 시나리오 1 — Online Retail
-- `projects/online-retail/README.md`, `requirements.txt`
-- `projects/online-retail/scripts/`: `ingest_raw.py`, `build_bronze.py`, `build_silver.py`, `build_gold.py`, `build_features.py`, `train_or_score_rebuy.py`, `build_management_priority.py`, `apply_feedback_loop.py`, `estimate_roi.py`, `generate_report_inputs.py`
-- `projects/online-retail/verify/`: `verify_raw_profile.py`, `verify_silver_quality.py`, `verify_gold_marts.py`, `verify_rebuy_outputs.py`, `verify_priority_outputs.py`, `verify_feedback_loop.py`, `verify_roi_paths.py`
-- `projects/online-retail/infra/`: `nifi/`, `kafka/`, `flink/`, `spark/jobs/`, `dags/`, `sql/`
-- `projects/online-retail/docs/`: `customer_view.md`, `project_brief.md`, `proposal.md`, `concept_design.md`, `data_quality_report.md`, `crm_proposal_memo.md`, `executive_priority_report.md`
+### 시나리오 1 — CRM Analytics & Campaign Prioritization
 
-### 시나리오 2 — Instacart
-- `projects/instacart-recommendation/README.md`, `requirements.txt`
-- `projects/instacart-recommendation/scripts/`: `ingest_raw.py`, `build_bronze.py`, `build_silver.py`, `build_gold.py`, `train_next_basket_baseline.py`, `build_recommendations.py`, `build_management_priority.py`, `draft_query_interface.py`, `apply_feedback_loop.py`, `estimate_basket_lift_roi.py`, `generate_report_inputs.py`
-- `projects/instacart-recommendation/verify/`: `verify_raw_profile.py`, `verify_key_integrity.py`, `verify_basket_marts.py`, `verify_recommendation_outputs.py`, `verify_priority_outputs.py`, `verify_feedback_loop.py`, `verify_roi_paths.py`
-- `projects/instacart-recommendation/infra/`: `nifi/`, `kafka/`, `flink/`, `spark/jobs/`, `dags/`, `sql/`
-- `projects/instacart-recommendation/docs/`: `customer_view.md`, `project_brief.md`, `proposal.md`, `concept_design.md`, `recommendation_design.md`, `personalization_proposal_memo.md`, `executive_priority_report.md`
+예제 데이터셋: Online Retail
+
+| 산출물 구분 | 폴더 위치 | 산출물 목록 |
+|-------------|-----------|-------------|
+| 기본 파일 | `projects/online-retail/` | `README.md`, `requirements.txt` |
+| raw 데이터 메모 | `projects/online-retail/data/raw/` | `README.txt`, `sample_online_retail.csv` 또는 공개 원천 파일 |
+| 실행 스크립트 | `projects/online-retail/scripts/` | `download_dataset.py`, `ingest_raw.py`, `build_bronze.py`, `build_silver.py`, `build_gold.py`, `build_features.py`, `train_or_score_rebuy.py`, `train_rebuy_classifier.py`, `build_management_priority.py`, `apply_feedback_loop.py`, `estimate_roi.py`, `generate_report_inputs.py` |
+| 검증 스크립트 | `projects/online-retail/verify/` | `verify_raw_profile.py`, `verify_silver_quality.py`, `verify_gold_marts.py`, `verify_rebuy_outputs.py`, `verify_priority_outputs.py`, `verify_feedback_loop.py`, `verify_roi_paths.py` |
+| 인프라 계약 | `projects/online-retail/infra/` | `nifi/`, `kafka/`, `flink/`, `spark/jobs/`, `dags/`, `sql/` |
+| 문서 산출물 | `projects/online-retail/docs/` | `customer_view.md`, `project_brief.md`, `proposal.md`, `concept_design.md`, `roi_and_risks.md`, `data_quality_report.md`, `crm_proposal_memo.md`, `executive_priority_report.md` |
+
+### 시나리오 2 — Recommendation Pipeline & Personalization Serving
+
+예제 데이터셋: Instacart
+
+| 산출물 구분 | 폴더 위치 | 산출물 목록 |
+|-------------|-----------|-------------|
+| 기본 파일 | `projects/instacart-recommendation/` | `README.md`, `requirements.txt` |
+| raw 데이터 메모 | `projects/instacart-recommendation/data/raw/` | `README.txt`, `orders.csv`, `order_products.csv`, `products.csv` 또는 sample 파일 |
+| 운영 확장 입력 | `projects/instacart-recommendation/data/ops/` | 선택: `wishlist_events.csv`, `event_product_pool.csv`, `recommendation_exposure_log.csv`, `user_marketing_consent.csv`, `product_inventory.csv` |
+| 실행 스크립트 | `projects/instacart-recommendation/scripts/` | `ingest_raw.py`, `build_bronze.py`, `build_silver.py`, `build_gold.py`, `train_next_basket_baseline.py`, `build_recommendations.py`, `build_management_priority.py`, `draft_query_interface.py`, `load_serving_tables.py`, `warm_redis_cache.py`, `apply_feedback_loop.py`, `estimate_basket_lift_roi.py`, `generate_report_inputs.py` |
+| 검증 스크립트 | `projects/instacart-recommendation/verify/` | `verify_raw_profile.py`, `verify_key_integrity.py`, `verify_basket_marts.py`, `verify_recommendation_outputs.py`, `verify_priority_outputs.py`, `verify_serving_postgres.py`, `verify_serving_redis.py`, `verify_feedback_loop.py`, `verify_roi_paths.py` |
+| 인프라 계약 | `projects/instacart-recommendation/infra/` | `nifi/`, `kafka/`, `flink/`, `spark/jobs/`, `dags/`, `sql/`, `api/` |
+| 문서 산출물 | `projects/instacart-recommendation/docs/` | `customer_view.md`, `project_brief.md`, `proposal.md`, `concept_design.md`, `roi_and_risks.md`, `recommendation_design.md`, `personalization_proposal_memo.md`, `executive_priority_report.md` |
 
 ### Week 1 진행 후 폴더 트리
 
@@ -61,12 +74,14 @@ projects/
     README.md
     requirements.txt
     scripts/
+      download_dataset.py
       ingest_raw.py
       build_bronze.py
       build_silver.py
       build_gold.py
       build_features.py
       train_or_score_rebuy.py
+      train_rebuy_classifier.py
       build_management_priority.py
       apply_feedback_loop.py
       estimate_roi.py
@@ -80,9 +95,11 @@ projects/
         validation_enrichment_contract.md
       spark/
         jobs/
-          build_bronze_delta.py
-          build_silver_delta.py
-          build_gold_delta.py
+          bronze_ingest.py
+          silver_transform.py
+          gold_marts.py
+          features.py
+          reconcile_tracks.py
         delta_paths.md
       dags/
         online_retail_week1_dag.py
@@ -107,6 +124,7 @@ projects/
       executive_priority_report.md
     data/
       raw/
+        README.txt
         sample_online_retail.csv
       bronze/
         bronze_online_retail.csv
@@ -125,6 +143,9 @@ projects/
         rebuy_score.csv
         rebuy_model_metrics.csv
         rebuy_model.pkl
+        rebuy_training_examples.csv
+        rebuy_classifier_metrics.csv
+        rebuy_classifier_model.pkl
         management_priority_queue.csv
         management_priority_queue_adjusted.csv
         action_feedback.csv
@@ -144,6 +165,8 @@ projects/
       build_recommendations.py
       build_management_priority.py
       draft_query_interface.py
+      load_serving_tables.py
+      warm_redis_cache.py
       apply_feedback_loop.py
       estimate_basket_lift_roi.py
       generate_report_inputs.py
@@ -156,20 +179,27 @@ projects/
         validation_enrichment_contract.md
       spark/
         jobs/
-          build_bronze_delta.py
-          build_silver_delta.py
-          build_gold_delta.py
+          bronze_ingest.py
+          silver_transform.py
+          gold_marts.py
+          export_for_day6.py
+          reconcile_tracks.py
         delta_paths.md
       dags/
         instacart_week1_dag.py
       sql/
         serving_tables.sql
+      api/
+        Dockerfile
+        docker-compose.instacart-api.yml
     verify/
       verify_raw_profile.py
       verify_key_integrity.py
       verify_basket_marts.py
       verify_recommendation_outputs.py
       verify_priority_outputs.py
+      verify_serving_postgres.py
+      verify_serving_redis.py
       verify_feedback_loop.py
       verify_roi_paths.py
     docs/
@@ -183,9 +213,16 @@ projects/
       executive_priority_report.md
     data/
       raw/
+        README.txt
         orders.csv
         order_products.csv
         products.csv
+      ops/
+        wishlist_events.csv
+        event_product_pool.csv
+        recommendation_exposure_log.csv
+        user_marketing_consent.csv
+        product_inventory.csv
       bronze/
         bronze_orders.csv
         bronze_order_products.csv
@@ -286,20 +323,29 @@ ingest_with_nifi
 
 ### Local fallback path
 
-PowerShell에서 Python 환경을 준비한다.
+Git Bash 또는 WSL에서 Python 환경을 준비한다.
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install --upgrade pip
+pip install pandas numpy scikit-learn pyarrow openpyxl fastapi uvicorn joblib "psycopg[binary]" redis
+```
+
+PowerShell을 사용할 때는 활성화 명령만 다음처럼 바꾼다.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install pandas numpy scikit-learn pyarrow openpyxl fastapi uvicorn joblib
+pip install pandas numpy scikit-learn pyarrow openpyxl fastapi uvicorn joblib "psycopg[binary]" redis
 ```
 
 아래 프로젝트 구조와 `cat > ... EOF` 파일 생성 블록은 Git Bash 또는 WSL에서 실행한다.
 
 ```bash
 mkdir -p projects/online-retail/{scripts,verify,docs,infra/{nifi,kafka,flink,spark/jobs,dags,sql},data/{raw,bronze,silver,gold,features,outputs}}
-mkdir -p projects/instacart-recommendation/{scripts,verify,docs,infra/{nifi,kafka,flink,spark/jobs,dags,sql},data/{raw,bronze,silver,gold,outputs}}
+mkdir -p projects/instacart-recommendation/{scripts,verify,docs,infra/{nifi,kafka,flink,spark/jobs,dags,sql,api},data/{raw,ops,bronze,silver,gold,outputs}}
 ```
 
 raw 데이터는 `.gitignore`에 의해 제외되는 `projects/{scenario}/data/raw/` 아래에 둔다. 파일이 없으면 각 ingest 스크립트가 portfolio 검증용 sample data를 자동 생성하므로 학습자는 전체 흐름을 끊김 없이 시연할 수 있다.
@@ -334,39 +380,54 @@ PY
 
 Local fallback 실행 순서:
 
-```powershell
-# 시나리오 1: Online Retail (Day 2 → Day 3)
+```bash
+# 시나리오 1: CRM Analytics & Campaign Prioritization (Day 2 → Day 3)
 python projects/online-retail/scripts/ingest_raw.py
+python projects/online-retail/verify/verify_raw_profile.py
 python projects/online-retail/scripts/build_bronze.py
 python projects/online-retail/scripts/build_silver.py
 python projects/online-retail/verify/verify_silver_quality.py
 python projects/online-retail/scripts/build_gold.py
+python projects/online-retail/verify/verify_gold_marts.py
 python projects/online-retail/scripts/build_features.py
 python projects/online-retail/scripts/train_or_score_rebuy.py
+python projects/online-retail/scripts/train_rebuy_classifier.py
+python projects/online-retail/verify/verify_rebuy_outputs.py
 python projects/online-retail/scripts/build_management_priority.py
+python projects/online-retail/verify/verify_priority_outputs.py
 python projects/online-retail/scripts/estimate_roi.py
+python projects/online-retail/verify/verify_roi_paths.py
 python projects/online-retail/scripts/apply_feedback_loop.py
+python projects/online-retail/verify/verify_feedback_loop.py
 python projects/online-retail/scripts/estimate_roi.py
+python projects/online-retail/verify/verify_roi_paths.py
 python projects/online-retail/scripts/generate_report_inputs.py
 
-# 시나리오 2: Instacart (Day 5 → Day 6)
+# 시나리오 2: Recommendation Pipeline & Personalization Serving (Day 5 → Day 6)
 python projects/instacart-recommendation/scripts/ingest_raw.py
+python projects/instacart-recommendation/verify/verify_raw_profile.py
 python projects/instacart-recommendation/scripts/build_bronze.py
 python projects/instacart-recommendation/scripts/build_silver.py
+python projects/instacart-recommendation/verify/verify_key_integrity.py
 python projects/instacart-recommendation/scripts/build_gold.py
 python projects/instacart-recommendation/verify/verify_basket_marts.py
 python projects/instacart-recommendation/scripts/train_next_basket_baseline.py
 python projects/instacart-recommendation/scripts/build_recommendations.py
+python projects/instacart-recommendation/verify/verify_recommendation_outputs.py
 python projects/instacart-recommendation/scripts/build_management_priority.py
+python projects/instacart-recommendation/verify/verify_priority_outputs.py
 python projects/instacart-recommendation/scripts/estimate_basket_lift_roi.py
+python projects/instacart-recommendation/verify/verify_roi_paths.py
 python projects/instacart-recommendation/scripts/apply_feedback_loop.py
+python projects/instacart-recommendation/verify/verify_feedback_loop.py
 python projects/instacart-recommendation/scripts/estimate_basket_lift_roi.py
+python projects/instacart-recommendation/verify/verify_roi_paths.py
 python projects/instacart-recommendation/scripts/generate_report_inputs.py
 ```
 
 ---
 
-## 시나리오 1: Online Retail CRM 우선순위 (Day 1 ~ Day 3)
+## 시나리오 1: CRM Analytics & Campaign Prioritization (Day 1 ~ Day 3)
 
 ### 수행 시나리오 — 배경 설정
 
@@ -380,7 +441,7 @@ NovaRetail은 4주 도입을 요구한다. CMO와 CFO 보고에서는 "왜 이 �
 
 ---
 
-## Day 1: Online Retail — 고객 뷰 모호한 요구사항을 제안·개념설계로 전환
+## Day 1: CRM Analytics & Campaign Prioritization — 고객 뷰 모호한 요구사항을 제안·개념설계로 전환
 
 Day 1은 코드를 거의 작성하지 않는다. 대신 모호한 고객 발화 7개를 받아 4단계 변환을 거친 뒤 컨설팅 제안서와 개념 설계까지 끝낸다. 이 산출물 4종이 Day 2~3 코드의 사양서 역할을 한다.
 
@@ -704,6 +765,8 @@ Week 1의 포트폴리오 완성형은 `study-data-pipeline` 인프라 위에서
 | expected_value_score | float | 매출 기여 정규화 |
 | risk_score | float | 이탈 위험 |
 | execution_readiness | float | 실행 가능성 |
+| campaign_eligible | bool | 수신 동의, 최근 발송 제외 등 운영 제약 통과 여부 |
+| eligibility_reason | string | 실행 가능/보류 사유 |
 | feedback_adjustment | float | 직전 run feedback 반영 |
 | recommended_action | string | "VIP retention offer" 등 |
 | business_reason | string | 1문장 자연어 |
@@ -717,6 +780,7 @@ Week 1의 포트폴리오 완성형은 `study-data-pipeline` 인프라 위에서
 | entity_type | string | "customer" |
 | entity_id | string | customer_id |
 | action_id | string | 캠페인 식별 |
+| experiment_group | string | treatment / holdout |
 | accepted | int | 0/1 |
 | outcome_value | float | 매출 기여 |
 | operator_note | string | 운영자 메모 |
@@ -770,7 +834,7 @@ management_priority_score
 | Weekly priority CSV | CSV | customer_id, priority_rank, recommended_action, as_of_date | 외부 캠페인 자동화 SaaS |
 | Operator dashboard input | CSV | customer_id, priority_rank, business_reason, recommended_action | 운영자 검토 화면 |
 | Executive report | Markdown | Top N 표, 산식, 한계 | 주간 임원 메일 |
-| Feedback ingest | CSV | feedback_id, entity_id, accepted, outcome_value | apply_feedback_loop.py 입력 |
+| Feedback ingest | CSV | feedback_id, entity_id, experiment_group, accepted, outcome_value | apply_feedback_loop.py 입력 |
 EOF
 ```
 
@@ -783,11 +847,10 @@ cat > projects/online-retail/docs/roi_and_risks.md << 'EOF'
 ## ROI 산식
 
 ```text
-expected_revenue_lift_per_week
+expected_incremental_revenue_lift_per_week
   = top_n_size
-  * avg_acceptance_rate_of_top_segment
+  * (treatment_acceptance_rate - holdout_acceptance_rate)
   * avg_outcome_value_of_top_segment
-  * (1 - cannibalization_rate)
   - top_n_size * cost_per_action
 ```
 
@@ -796,25 +859,26 @@ expected_revenue_lift_per_week
 | 변수 | 값 |
 |------|----|
 | top_n_size | 200 |
-| avg_acceptance_rate | 0.18 |
+| treatment_acceptance_rate | 0.18 |
+| holdout_acceptance_rate | 0.12 |
+| incremental_acceptance_rate | 0.06 |
 | avg_outcome_value | ₩42,000 |
-| cannibalization_rate | 0.30 |
 | cost_per_action | ₩6,200 |
 
 ```text
-= 200 * 0.18 * 42,000 * 0.70 - 200 * 6,200
-= 1,058,400 - 1,240,000
-= -181,600
+= 200 * 0.06 * 42,000 - 200 * 6,200
+= 504,000 - 1,240,000
+= -736,000
 ```
 
-해석: 18% 수락률로는 손익분기 미달. **수락률을 30% 이상으로 끌어올리는 것이 ROI 핵심 레버**다. TO-BE 변화 1·2가 이 레버를 어떻게 끌어올리는지 임원 보고에 연결한다.
+해석: 발송군 18% 반응률만 보면 좋아 보이지만, holdout 12%를 제외한 증분 반응률은 6%p다. **손익분기 판단은 총 반응률이 아니라 증분 반응률과 평균 주문가치로 한다.** TO-BE 변화 1·2가 이 레버를 어떻게 끌어올리는지 임원 보고에 연결한다.
 
 ## 리스크와 완화책
 
 | 리스크 | 설명 | 완화책 |
 |--------|------|-------|
 | 라벨 정의 부재 | 1차는 supervised 라벨 없이 가중치 점수 | 8~12주차 라벨 정의·학습 모델 전환 |
-| 인과 vs 상관 | 상위 고객의 매출 기여가 캠페인 덕분인지 모름 | A/B 통제군 운영, cannibalization 측정 |
+| 인과 vs 상관 | 상위 고객의 매출 기여가 캠페인 덕분인지 모름 | treatment/holdout 비교로 증분 효과 측정 |
 | 차가운 시작 | 신규 고객은 RFM 입력 부족 | 신규 고객은 별도 onboarding queue 분리 |
 | feedback 편향 | 운영자가 본인 선호로만 기록 | 기록 SOP 표준화, 자동 적재 도입 |
 | 국가/통화 차이 | UnitPrice 통화 정규화 안 됨 | 환율 표준 또는 country_segment 분리 |
@@ -835,7 +899,7 @@ EOF
 
 ---
 
-## Day 2: Online Retail — 데이터 파이프라인 end-to-end 구현
+## Day 2: CRM Analytics & Campaign Prioritization — 데이터 파이프라인 end-to-end 구현
 
 Day 1의 개념 설계에 작성한 스키마와 품질 규칙을 코드로 옮긴다. raw → bronze → silver → gold → features 5단계 모두를 검증 스크립트와 함께 작성한다.
 
@@ -2263,7 +2327,7 @@ docker exec lab-spark-master spark-submit /opt/spark-jobs/online-retail/jobs/rec
 
 ---
 
-## Day 3: Online Retail — 점수·우선순위·운영 사이클 end-to-end 구현
+## Day 3: CRM Analytics & Campaign Prioritization — 점수·우선순위·운영 사이클 end-to-end 구현
 
 Day 2의 features를 입력으로 점수·우선순위·feedback·ROI·임원 리포트를 한 사이클로 묶어낸다.
 
@@ -2333,7 +2397,8 @@ def main() -> None:
     df = feat.merge(rfm[["customer_id", "monetary", "recency_days"]], on="customer_id", how="left")
 
     train = build_label_dataset(silver)
-    model_path = DATA_DIR / "outputs" / "rebuy_model.pkl"
+    out = DATA_DIR / "outputs"; out.mkdir(parents=True, exist_ok=True)
+    model_path = out / "rebuy_model.pkl"
     metrics = {
         "model_type": "weighted_fallback",
         "train_rows": len(train),
@@ -2398,7 +2463,6 @@ def main() -> None:
         + ", monetary=" + df["monetary_score"].round(2).astype(str)
     )
 
-    out = DATA_DIR / "outputs"; out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame([metrics]).to_csv(out / "rebuy_model_metrics.csv", index=False)
     df["score_source"] = metrics["model_type"]
     df["source_lineage_run_id"] = metrics["source_lineage_run_id"]
@@ -2498,9 +2562,9 @@ def main() -> None:
         )
         joblib.dump(
             {"model_type": "weighted_score_fallback", "feature_cols": NUMERIC_FEATURES},
-            out / "rebuy_model.pkl",
+            out / "rebuy_classifier_model.pkl",
         )
-        pd.DataFrame([metrics]).to_csv(out / "rebuy_model_metrics.csv", index=False)
+        pd.DataFrame([metrics]).to_csv(out / "rebuy_classifier_metrics.csv", index=False)
         print(f"[OK] rebuy classifier fallback: {metrics['fallback_reason']}")
         return
 
@@ -2515,9 +2579,9 @@ def main() -> None:
         metrics["fallback_reason"] = "single class in train split"
         joblib.dump(
             {"model_type": "weighted_score_fallback", "feature_cols": NUMERIC_FEATURES},
-            out / "rebuy_model.pkl",
+            out / "rebuy_classifier_model.pkl",
         )
-        pd.DataFrame([metrics]).to_csv(out / "rebuy_model_metrics.csv", index=False)
+        pd.DataFrame([metrics]).to_csv(out / "rebuy_classifier_metrics.csv", index=False)
         print(f"[OK] rebuy classifier fallback: {metrics['fallback_reason']}")
         return
 
@@ -2542,8 +2606,8 @@ def main() -> None:
         "auc": round(roc_auc_score(y_test, proba), 4) if y_test.nunique() == 2 else np.nan,
         "top_k_precision": round(top_k_precision, 4),
     })
-    joblib.dump(model, out / "rebuy_model.pkl")
-    pd.DataFrame([metrics]).to_csv(out / "rebuy_model_metrics.csv", index=False)
+    joblib.dump(model, out / "rebuy_classifier_model.pkl")
+    pd.DataFrame([metrics]).to_csv(out / "rebuy_classifier_metrics.csv", index=False)
     print(f"[OK] rebuy classifier trained model={metrics['model_type']} auc={metrics['auc']} top_k_precision={metrics['top_k_precision']}")
 
 if __name__ == "__main__":
@@ -2556,8 +2620,10 @@ EOF
 | 파일 | 내용 |
 |------|------|
 | `data/outputs/rebuy_training_examples.csv` | time-aware split 입력 examples (label, features) |
-| `data/outputs/rebuy_model.pkl` | 학습된 LogisticRegression 또는 fallback dict |
-| `data/outputs/rebuy_model_metrics.csv` | model_type, cutoff, AUC, top-K precision 등 |
+| `data/outputs/rebuy_classifier_model.pkl` | 전환 검토용 LogisticRegression 또는 fallback dict |
+| `data/outputs/rebuy_classifier_metrics.csv` | 전환 검토용 model_type, cutoff, AUC, top-K precision 등 |
+
+주의: `rebuy_score.csv`를 만든 운영용 산출물은 3-1의 `rebuy_model.pkl`, `rebuy_model_metrics.csv`가 설명한다. 3-2의 classifier 산출물은 8~12주차에 모델 점수로 전환할지를 판단하는 진단용이며, 운영용 metrics를 덮어쓰지 않는다.
 
 #### 3-1과의 통합 정책 (8~12주차 전환 시)
 
@@ -2566,7 +2632,7 @@ EOF
 ```python
 # train_or_score_rebuy.py 끝부분에 추가될 패턴 (8~12주차 전환 시)
 import joblib
-model_path = DATA_DIR / "outputs" / "rebuy_model.pkl"
+model_path = DATA_DIR / "outputs" / "rebuy_classifier_model.pkl"
 if model_path.exists():
     obj = joblib.load(model_path)
     if hasattr(obj, "predict_proba"):
@@ -2599,7 +2665,20 @@ def main() -> None:
     score["entity_id"] = score["customer_id"].astype(str)
     score["expected_value_score"] = minmax(score["monetary"]).round(4)
     score["risk_score"] = minmax(score["recency_days"]).round(4)
-    score["execution_readiness"] = np.where(score["crm_segment"] == "retain_and_upsell", 0.90, 0.65)
+    score["marketing_consent"] = True
+    score["recent_campaign_days"] = np.select(
+        [score["crm_segment"] == "retain_and_upsell", score["crm_segment"] == "nurture"],
+        [14, 9],
+        default=4,
+    )
+    score["campaign_eligible"] = score["marketing_consent"] & (score["recent_campaign_days"] >= 7)
+    score["eligibility_reason"] = np.where(
+        score["campaign_eligible"],
+        "eligible: consented and outside recent-send suppression window",
+        "hold: recent-send suppression or missing consent",
+    )
+    base_readiness = np.where(score["crm_segment"] == "retain_and_upsell", 0.90, 0.65)
+    score["execution_readiness"] = np.where(score["campaign_eligible"], base_readiness, 0.20)
     score["feedback_adjustment"] = 0.0
     score["management_priority_score"] = (
         score["ml_rebuy_score"] * 0.35
@@ -2620,7 +2699,8 @@ def main() -> None:
     cols = [
         "entity_type", "entity_id", "priority_rank", "management_priority_score",
         "ml_rebuy_score", "expected_value_score", "risk_score", "execution_readiness",
-        "feedback_adjustment", "recommended_action", "business_reason", "as_of_date", "source_lineage_run_id",
+        "campaign_eligible", "eligibility_reason", "feedback_adjustment", "recommended_action",
+        "business_reason", "as_of_date", "source_lineage_run_id",
     ]
     out = DATA_DIR / "outputs"
     score[cols].to_csv(out / "management_priority_queue.csv", index=False)
@@ -2649,12 +2729,17 @@ def main() -> None:
     if feedback_path.exists():
         feedback = pd.read_csv(feedback_path)
     else:
-        sample = queue.head(3)[["entity_type", "entity_id"]].copy()
+        sample = queue.head(4)[["entity_type", "entity_id"]].copy()
         sample["feedback_id"] = [str(uuid.uuid4()) for _ in range(len(sample))]
         sample["action_id"] = [f"crm_{i+1}" for i in range(len(sample))]
-        sample["accepted"] = [1, 1, 0]
-        sample["outcome_value"] = [82000.0, 41000.0, 0.0]
-        sample["operator_note"] = ["VIP send approved", "Nurture send approved", "Skipped due to recent send"]
+        groups = ["treatment", "treatment", "holdout", "holdout"]
+        accepted = [1, 1, 0, 1]
+        outcomes = [82000.0, 41000.0, 0.0, 28000.0]
+        notes = ["VIP send approved", "Nurture send approved", "Holdout for ROI control", "Natural purchase in holdout"]
+        sample["experiment_group"] = groups[:len(sample)]
+        sample["accepted"] = accepted[:len(sample)]
+        sample["outcome_value"] = outcomes[:len(sample)]
+        sample["operator_note"] = notes[:len(sample)]
         sample["created_at"] = datetime.now(timezone.utc).isoformat()
         feedback = sample
         feedback.to_csv(feedback_path, index=False)
@@ -2709,8 +2794,9 @@ DATA_DIR = PROJECT_DIR / "data"
 DEFAULT = {
     "top_n_size": 200,
     "avg_acceptance_rate": 0.18,
+    "holdout_acceptance_rate": 0.12,
+    "incremental_acceptance_rate": 0.06,
     "avg_outcome_value": 42000.0,
-    "cannibalization_rate": 0.30,
     "cost_per_action": 6200.0,
 }
 
@@ -2719,16 +2805,30 @@ def load_actuals() -> dict:
     if not fb.exists(): return {}
     feedback = pd.read_csv(fb)
     if feedback.empty: return {}
-    accepted = feedback.loc[feedback["accepted"] == 1, "outcome_value"]
-    actuals: dict = {"avg_acceptance_rate": float(feedback["accepted"].mean())}
+    actuals: dict = {}
+    if "experiment_group" in feedback.columns and {"treatment", "holdout"}.issubset(set(feedback["experiment_group"])):
+        treatment = feedback[feedback["experiment_group"] == "treatment"]
+        holdout = feedback[feedback["experiment_group"] == "holdout"]
+        treatment_rate = float(treatment["accepted"].mean())
+        holdout_rate = float(holdout["accepted"].mean())
+        actuals.update({
+            "avg_acceptance_rate": treatment_rate,
+            "holdout_acceptance_rate": holdout_rate,
+            "incremental_acceptance_rate": max(treatment_rate - holdout_rate, 0.0),
+        })
+        accepted = treatment.loc[treatment["accepted"] == 1, "outcome_value"]
+    else:
+        accepted = feedback.loc[feedback["accepted"] == 1, "outcome_value"]
+        actuals["avg_acceptance_rate"] = float(feedback["accepted"].mean())
+        actuals["incremental_acceptance_rate"] = actuals["avg_acceptance_rate"]
     if not accepted.empty:
         actuals["avg_outcome_value"] = float(accepted.mean())
     return actuals
 
 def estimate(a: dict) -> dict:
-    lift = a["top_n_size"] * a["avg_acceptance_rate"] * a["avg_outcome_value"] * (1 - a["cannibalization_rate"])
+    lift = a["top_n_size"] * a["incremental_acceptance_rate"] * a["avg_outcome_value"]
     cost = a["top_n_size"] * a["cost_per_action"]
-    return {"expected_revenue_lift": round(lift, 2), "campaign_cost": round(cost, 2), "expected_roi": round(lift - cost, 2)}
+    return {"expected_incremental_revenue_lift": round(lift, 2), "campaign_cost": round(cost, 2), "expected_roi": round(lift - cost, 2)}
 
 def main() -> None:
     p = argparse.ArgumentParser(); p.add_argument("--top-n", type=int, default=DEFAULT["top_n_size"])
@@ -2737,7 +2837,8 @@ def main() -> None:
     a = dict(DEFAULT); a["top_n_size"] = args.top_n; a.update(actuals)
     r = estimate(a)
     out = DATA_DIR / "outputs"; out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([{**a, **r, "actuals_source": "feedback" if actuals else "default_assumption"}]).to_csv(out / "roi_estimate.csv", index=False)
+    source = "holdout_feedback" if "holdout_acceptance_rate" in actuals else ("feedback" if actuals else "default_assumption")
+    pd.DataFrame([{**a, **r, "actuals_source": source}]).to_csv(out / "roi_estimate.csv", index=False)
     print({**a, **r})
 
 if __name__ == "__main__":
@@ -2800,10 +2901,12 @@ def main() -> None:
         "|------|----|",
         f"| top_n_size | {int(roi['top_n_size'])} |",
         f"| avg_acceptance_rate | {roi['avg_acceptance_rate']} |",
+        f"| holdout_acceptance_rate | {roi['holdout_acceptance_rate']} |",
+        f"| incremental_acceptance_rate | {roi['incremental_acceptance_rate']} |",
         f"| avg_outcome_value | {roi['avg_outcome_value']} |",
-        f"| cannibalization_rate | {roi['cannibalization_rate']} |",
         f"| cost_per_action | {roi['cost_per_action']} |",
-        f"| expected_revenue_lift | {roi['expected_revenue_lift']} |",
+        f"| actuals_source | {roi['actuals_source']} |",
+        f"| expected_incremental_revenue_lift | {roi['expected_incremental_revenue_lift']} |",
         f"| expected_roi | {roi['expected_roi']} |",
         "",
         "## 운영 피드백 계획",
@@ -2811,7 +2914,7 @@ def main() -> None:
         "",
         "## 한계와 다음 단계",
         "- 1차 사이클은 가중치 점수 기반이며, 8~12주차에 학습 모델로 전환합니다.",
-        "- A/B 통제군 운영 전까지 cannibalization_rate는 추정값입니다.",
+        "- Week 1은 sample holdout으로 증분 효과를 설명하고, 실제 운영에서는 무작위 holdout과 attribution window를 확정합니다.",
         "- 신규 고객은 별도 onboarding queue로 분리해 운영합니다.",
     ]
     md_path.write_text("\n".join(lines), encoding="utf-8")
@@ -2868,6 +2971,11 @@ def main() -> None:
     if df["priority_rank"].duplicated().any(): issues.append("priority_rank 중복")
     if not (df["priority_rank"] == range(1, len(df) + 1)).all(): issues.append("priority_rank가 score 내림차순과 불일치")
     if df["recommended_action"].isna().any(): issues.append("recommended_action null 존재")
+    required = {"campaign_eligible", "eligibility_reason", "execution_readiness"}
+    if not required.issubset(df.columns):
+        issues.append(f"운영 eligibility 컬럼 누락: {sorted(required - set(df.columns))}")
+    elif not df["execution_readiness"].between(0, 1).all():
+        issues.append("execution_readiness 0~1 범위 위반")
     if "source_lineage_run_id" not in df.columns or df["source_lineage_run_id"].isna().any():
         issues.append("source_lineage_run_id 누락")
     if issues:
@@ -2895,6 +3003,10 @@ def main() -> None:
     issues = []
     if not set(feedback["entity_id"].astype(str)).issubset(set(queue["entity_id"].astype(str))):
         issues.append("feedback.entity_id가 priority_queue에 존재하지 않음")
+    if "experiment_group" not in feedback.columns:
+        issues.append("experiment_group 누락")
+    elif not feedback["experiment_group"].isin(["treatment", "holdout"]).all():
+        issues.append("experiment_group은 treatment/holdout만 허용")
     if not feedback["accepted"].isin([0, 1]).all():
         issues.append("accepted 값이 0/1 아님")
     if log.empty:
@@ -2921,8 +3033,8 @@ def main() -> None:
     issues = []
     if roi.empty:
         issues.append("roi_estimate 비어 있음")
-    elif roi.iloc[0].get("actuals_source") not in {"default_assumption", "feedback"}:
-        issues.append("actuals_source가 default_assumption/feedback 중 하나가 아님")
+    elif roi.iloc[0].get("actuals_source") not in {"default_assumption", "feedback", "holdout_feedback"}:
+        issues.append("actuals_source가 default_assumption/feedback/holdout_feedback 중 하나가 아님")
     if issues:
         for i in issues: print(f"[FAIL] {i}")
         sys.exit(1)
@@ -2958,11 +3070,11 @@ management_priority_score = ml_rebuy_score * 0.35 + expected_value_score * 0.30 
 | reactivate | Win-back coupon | CRM |
 
 ## Feedback Loop
-CRM 담당자는 실행 여부, 고객 반응, 매출 기여를 action_feedback에 기록한다. 다음 run은 acceptance_rate를 반영해 priority score를 조정한다.
+CRM 담당자는 실행 여부, 고객 반응, 매출 기여, experiment_group(treatment/holdout)을 action_feedback에 기록한다. 다음 run은 treatment 반응률과 holdout 반응률의 차이를 ROI와 priority score 조정에 반영한다.
 
 ## 한계와 다음 단계
 - 1차는 가중치 점수, 8~12주차에 학습 모델 전환
-- A/B 통제군 운영 전까지 cannibalization_rate는 추정
+- Week 1은 sample holdout으로 구조를 검증하고, 실제 운영에서는 무작위 holdout과 attribution window를 확정
 - 신규 고객은 별도 onboarding queue 운영
 EOF
 ```
@@ -2971,7 +3083,7 @@ EOF
 
 `projects/online-retail/`에서 다음 순서로 실행한다.
 
-```powershell
+```bash
 python scripts/ingest_raw.py
 python verify/verify_raw_profile.py
 python scripts/build_bronze.py
@@ -3001,8 +3113,9 @@ python scripts/generate_report_inputs.py
 - 위 20개 명령 모두 exit 0
 - `rebuy_score.csv`, `management_priority_queue.csv`, `management_priority_queue_adjusted.csv`, `action_feedback.csv`, `feedback_learning_log.csv`, `roi_estimate.csv` 모두 생성
 - `rebuy_model_metrics.csv`와 `rebuy_model.pkl`이 생성되고, 데이터 부족 시 fallback 사유가 metrics에 기록됨
+- `rebuy_training_examples.csv`, `rebuy_classifier_metrics.csv`, `rebuy_classifier_model.pkl`이 생성되어 8~12주차 모델 전환 판단 근거가 남음
 - `executive_priority_report.md`의 Top 10 표가 priority_queue.csv 상위 10행과 일치
-- ROI 산식의 변수가 action_feedback이 비어 있을 때 default, 차 있을 때 실측으로 자동 대체됨
+- ROI 산식의 변수가 action_feedback이 비어 있을 때 default, 차 있을 때 treatment/holdout 실측으로 자동 대체됨
 - `rebuy_score.csv`와 `management_priority_queue.csv`에 `source_lineage_run_id`가 포함됨
 - `rebuy_model_metrics.csv`에 local fallback source와 target Delta feature path가 함께 기록됨
 - crm_proposal_memo.md의 한계 섹션이 Day 1 §1-5 리스크 표 8개 중 최소 3개를 인용
@@ -3010,7 +3123,7 @@ python scripts/generate_report_inputs.py
 
 ---
 
-## 시나리오 2: Instacart 추천·개인화 (Day 4 ~ Day 6)
+## 시나리오 2: Recommendation Pipeline & Personalization Serving (Day 4 ~ Day 6)
 
 ### 수행 시나리오 — 배경 설정
 
@@ -3024,7 +3137,7 @@ FreshCart의 추천 운영팀은 "왜 이 상품이 추천됐는가"를 운영�
 
 ---
 
-## Day 4: Instacart — 고객 뷰 모호한 요구사항을 제안·개념설계로 전환
+## Day 4: Recommendation Pipeline & Personalization Serving — 고객 뷰 모호한 요구사항을 제안·개념설계로 전환
 
 Day 1과 동일한 구조를 두 번째로 굴려본다. 가상 고객사·발화·변환·제안·개념 설계 모두 FreshCart 맥락에 맞춰 작성한다.
 
@@ -3250,9 +3363,63 @@ Week 1의 포트폴리오 완성형은 `study-data-pipeline` 인프라 위에서
 | Spark/Delta Gold | `/data/lakehouse/scenario-portfolio/instacart-recommendation/gold/{basket_mart,product_affinity_mart}` |
 | Feature dataset | `/data/lakehouse/scenario-portfolio/instacart-recommendation/features/next_basket_training_examples`, `source_lineage_run_id`, `silver_snapshot_ts`, `gold_snapshot_ts` 포함 |
 | Airflow DAG | `instacart_week1_dag`: NiFi ingest 확인 → Kafka topic 확인 → Flink validation 확인 → Spark Bronze/Silver/Gold → 추천/ML baseline → priority/report |
-| PostgreSQL/Redis serving | PostgreSQL: `portfolio_instacart.recommendation`, `management_priority_queue`; Redis: `instacart:user:{user_id}:recommendations` |
+| PostgreSQL/Redis serving | PostgreSQL: `portfolio_instacart.recommendation`, `portfolio_instacart.management_priority_queue`; Redis: `instacart:recommendations:{slot}:{user_id}` |
 
 시나리오 코드가 local fallback으로 실행되더라도, recommendation과 ML baseline metrics는 어떤 raw topic, clean topic, Delta snapshot에서 나온 것인지 추적 가능해야 한다.
+
+## 추천 슬롯과 변경 주기
+
+추천은 하나의 목록이 아니라 앱과 운영 채널별 slot 계약으로 설계한다. Week 1 기본 경로는 `campaign` slot을 CSV로 완성하고, 운영 확장 경로에서 `home`, `cart`, `wishlist`, `event_page` slot을 API/serving 검증 대상으로 넓힌다.
+
+| slot | 고객 접점 | 목적 | 변경 주기 | Week 1 구현 방식 |
+|------|-----------|------|-----------|------------------|
+| campaign | CRM/푸시/메일 캠페인 | 주간 캠페인 후보 명단 | 주 1회 또는 캠페인 전 | `recommendation.csv` + `management_priority_queue.csv` |
+| home | 앱 홈 추천 영역 | 재방문/탐색 유도 | 일 1회 배치, Redis cache | 사용자별 Top N 추천을 API로 조회 |
+| cart | 장바구니 페이지 | 객단가 상승 | 장바구니 변경 시 즉시 | API 요청의 `cart_items`와 `product_affinity_mart` 결합 |
+| wishlist | 관심상품/찜 목록 | 구매 의도 기반 대체·보완 추천 | 관심상품 추가 즉시 또는 수분 내 | synthetic `wishlist_events.csv` 기반 후보 생성 |
+| event_page | 기획전/이벤트 페이지 | 이벤트 상품 안에서 개인화 | 이벤트 시작 전 + 일 1회 rerank | synthetic `event_product_pool.csv` 안에서만 추천 |
+
+## 입력 데이터 충족 범위
+
+Instacart 원본은 구매 이력, 장바구니 구성, 상품 카탈로그, 상품 간 affinity 생성에는 충분하다. 그러나 앱 운영에서 필요한 관심상품, 이벤트 상품 풀, 노출 로그, 재고, 마케팅 동의, feedback은 공개 데이터에 없으므로 synthetic 운영 데이터로 시뮬레이션한다. 이 synthetic 데이터는 모델 성능을 꾸미기 위한 데이터가 아니라, 실제 고객사 운영 시스템에 존재할 입력 계약을 학습하기 위한 것이다.
+
+| 기능 | Instacart 원본으로 가능 여부 | 필요한 추가 입력 |
+|------|-----------------------------|------------------|
+| 상품 간 동시구매 추천 | 가능 | 없음 |
+| 사용자별 과거 구매 기반 추천 | 가능 | 없음 |
+| 캠페인 주간 추천 명단 | 가능 | 수신 동의, 최근 발송 제외 같은 운영 제약은 synthetic |
+| 앱 홈 추천 | 가능 | PostgreSQL/Redis serving 변환 |
+| 장바구니 추천 | 가능 | 현재 장바구니 상품은 API 요청 파라미터 |
+| 관심상품 기반 추천 | 불가능 | `data/ops/wishlist_events.csv` |
+| 이벤트 페이지 추천 | 불가능 | `data/ops/event_product_pool.csv` |
+| 품절/재고 제외 | 원본에 없음 | `products.is_available` 기본값 또는 `data/ops/product_inventory.csv` |
+| 최근 노출/중복 추천 제외 | 원본에 없음 | `data/ops/recommendation_exposure_log.csv` |
+| 마케팅 수신 동의/제외 조건 | 원본에 없음 | `data/ops/user_marketing_consent.csv` |
+| 클릭/장바구니 추가/구매 반응 | 원본에 없음 | `data/outputs/action_feedback.csv` |
+
+## 학습 경로 분리
+
+기본 학습 경로는 Instacart 원본만으로 끊김 없이 완주한다.
+
+```text
+orders/products/order_products
+  -> Bronze/Silver/Gold
+  -> basket_mart, product_affinity_mart
+  -> recommendation.csv
+  -> management_priority_queue.csv
+  -> feedback, ROI, report
+```
+
+운영 확장 경로는 기본 산출물에 synthetic 운영 입력을 붙여 앱/캠페인 사용 시나리오를 검증한다.
+
+```text
+recommendation.csv + product_affinity_mart + data/ops/*.csv
+  -> slot별 추천 응답
+  -> PostgreSQL serving table
+  -> Redis user/slot cache
+  -> FastAPI container
+  -> home/cart/wishlist/event/campaign 검증
+```
 
 ## 상세 스키마
 
@@ -3324,6 +3491,8 @@ Week 1의 포트폴리오 완성형은 `study-data-pipeline` 인프라 위에서
 | expected_basket_value_score | float | 예상 장바구니 기여 |
 | missed_opportunity_risk | float | 기회 손실 위험 |
 | execution_readiness | float | 실행 가능성 |
+| campaign_eligible | bool | 결품, 중복 노출, 운영 제외 조건 통과 여부 |
+| eligibility_reason | string | 실행 가능/보류 사유 |
 | feedback_adjustment | float | |
 | recommended_action | string | "Expose in basket page" 등 |
 | business_reason | string | 1문장 |
@@ -3443,7 +3612,7 @@ EOF
 
 ---
 
-## Day 5: Instacart — 데이터 파이프라인 end-to-end 구현
+## Day 5: Recommendation Pipeline & Personalization Serving — 데이터 파이프라인 end-to-end 구현
 
 Day 4의 §데이터 모델과 품질 규칙을 코드로 옮긴다.
 
@@ -3559,6 +3728,56 @@ note: order_products.csv = order_products__prior.csv + order_products__train.csv
 EOF
 ```
 
+#### 운영 확장 입력 — 원본으로 해결되는 것과 synthetic이 필요한 것
+
+Day 5~6 기본 학습 경로는 Instacart 원본 3개 핵심 파일(`orders`, `order_products`, `products`)만으로 끝까지 실행한다. 이 경로는 상품 간 동시구매 추천, 사용자별 추천 후보, 캠페인 priority queue를 만드는 데 충분하다.
+
+앱 홈, 장바구니, 관심상품, 이벤트 페이지까지 설명하려면 공개 Instacart 원본에 없는 운영 신호가 필요하다. 이 입력은 `data/ops/` 아래 synthetic 파일로 만들며, 기본 경로를 통과한 뒤 선택적으로 추가한다.
+
+| 입력 파일 | 공개 원본 존재 여부 | 필요한 이유 | 기본 경로 필수 여부 |
+|-----------|--------------------|-------------|--------------------|
+| `data/ops/wishlist_events.csv` | 없음 | 관심상품 추가 기반 추천 검증 | 선택 |
+| `data/ops/event_product_pool.csv` | 없음 | 이벤트 페이지 상품 풀 제한 추천 | 선택 |
+| `data/ops/recommendation_exposure_log.csv` | 없음 | 최근 노출/중복 추천 제외 | 선택 |
+| `data/ops/user_marketing_consent.csv` | 없음 | 캠페인 수신 동의/제외 조건 | 선택 |
+| `data/ops/product_inventory.csv` | 없음 | 품절/재고 제외. Week 1 기본은 `products.is_available`로 대체 | 선택 |
+| `data/outputs/action_feedback.csv` | 없음 | 클릭, 장바구니 추가, 구매 반응과 holdout ROI 검증 | Day 6에서 sample 자동 생성 |
+
+synthetic 운영 데이터는 모델 성능을 높이기 위한 데이터가 아니라, 실제 고객사 운영 시스템에 있어야 할 입력 계약을 학습하기 위한 데이터다. 따라서 보고서에는 반드시 "Instacart 원본"과 "FreshCart 운영 시뮬레이션용 synthetic 입력"을 분리해 표기한다.
+
+운영 확장을 실습할 때 사용할 최소 synthetic 예시는 다음과 같다. 사용하지 않아도 Day 5~6 기본 실행은 끊기지 않는다.
+
+```bash
+mkdir -p projects/instacart-recommendation/data/ops
+
+cat > projects/instacart-recommendation/data/ops/wishlist_events.csv << 'EOF'
+user_id,product_id,event_type,event_ts
+101,1,wishlist_add,2026-05-01T09:00:00Z
+102,2,wishlist_add,2026-05-01T09:05:00Z
+103,3,wishlist_add,2026-05-01T09:10:00Z
+EOF
+
+cat > projects/instacart-recommendation/data/ops/event_product_pool.csv << 'EOF'
+event_id,product_id,event_name,starts_at,ends_at
+spring_sale,1,Spring Sale,2026-05-01,2026-05-07
+spring_sale,2,Spring Sale,2026-05-01,2026-05-07
+spring_sale,3,Spring Sale,2026-05-01,2026-05-07
+EOF
+
+cat > projects/instacart-recommendation/data/ops/recommendation_exposure_log.csv << 'EOF'
+user_id,product_id,slot,exposed_at
+101,2,home,2026-04-30T12:00:00Z
+101,3,event_page,2026-04-30T13:00:00Z
+EOF
+
+cat > projects/instacart-recommendation/data/ops/user_marketing_consent.csv << 'EOF'
+user_id,marketing_consent
+101,true
+102,true
+103,false
+EOF
+```
+
 #### 첫 read 진입점 — 어디서 읽기 시작하는가
 
 `projects/instacart-recommendation/scripts/ingest_raw.py`가 raw 파일의 첫 진입점이다. 이 스크립트는 다음 순서로 동작한다.
@@ -3616,7 +3835,7 @@ data/outputs/key_integrity_issues.csv                                   ← 검�
 ### 5-1. 프로젝트 구조 셋업
 
 ```bash
-mkdir -p projects/instacart-recommendation/{scripts,verify,docs,infra/{nifi,kafka,flink,spark/jobs,dags,sql},data/{raw,bronze,silver,gold,outputs}}
+mkdir -p projects/instacart-recommendation/{scripts,verify,docs,infra/{nifi,kafka,flink,spark/jobs,dags,sql,api},data/{raw,ops,bronze,silver,gold,outputs}}
 cat > projects/instacart-recommendation/requirements.txt << 'EOF'
 pandas
 numpy
@@ -3625,6 +3844,8 @@ pyarrow
 fastapi
 uvicorn
 joblib
+psycopg[binary]
+redis
 EOF
 
 cat > projects/instacart-recommendation/README.md << 'EOF'
@@ -3711,15 +3932,38 @@ EOF
 cat > projects/instacart-recommendation/infra/sql/serving_tables.sql << 'EOF'
 create schema if not exists portfolio_instacart;
 
+create table if not exists portfolio_instacart.recommendation (
+  user_id integer,
+  recommended_product_id integer,
+  rank integer,
+  recommendation_score numeric,
+  ml_next_basket_score numeric,
+  score_source text,
+  reason text,
+  as_of_date date,
+  source_lineage_run_id text,
+  primary key (user_id, recommended_product_id)
+);
+
 create table if not exists portfolio_instacart.management_priority_queue (
   entity_type text,
   entity_id text,
   priority_rank integer,
   management_priority_score numeric,
+  recommendation_score numeric,
+  ml_next_basket_score numeric,
+  score_source text,
+  expected_basket_value_score numeric,
+  missed_opportunity_risk numeric,
+  execution_readiness numeric,
+  campaign_eligible boolean,
+  eligibility_reason text,
+  feedback_adjustment numeric,
   recommended_action text,
   business_reason text,
   as_of_date date,
-  source_lineage_run_id text
+  source_lineage_run_id text,
+  primary key (entity_type, entity_id)
 );
 EOF
 ```
@@ -4908,7 +5152,7 @@ $SPARK_SUBMIT /opt/spark-jobs/instacart/jobs/reconcile_tracks.py \
 
 ---
 
-## Day 6: Instacart — 추천·우선순위·운영 사이클 end-to-end 구현
+## Day 6: Recommendation Pipeline & Personalization Serving — 추천·우선순위·운영 사이클 end-to-end 구현
 
 Day 5의 마트를 입력으로 추천·우선순위·query API 초안·feedback·ROI까지 한 사이클로 묶는다.
 
@@ -4995,7 +5239,12 @@ def main() -> None:
     score_col = "ml_next_basket_score" if "ml_next_basket_score" in recs.columns else "recommendation_score"
     recs["expected_basket_value_score"] = minmax(recs[score_col]).round(4)
     recs["missed_opportunity_risk"] = (1 - minmax(recs["rank"])).round(4)
-    recs["execution_readiness"] = 0.80
+    recs["stock_eligible"] = True
+    recs["recently_exposed"] = False
+    recs["campaign_eligible"] = recs["stock_eligible"] & (~recs["recently_exposed"])
+    recs["eligibility_reason"] = "eligible: in stock and not recently exposed"
+    recs["execution_readiness"] = recs["rank"].le(3).map({True: 0.90, False: 0.75})
+    recs.loc[~recs["campaign_eligible"], "execution_readiness"] = 0.20
     recs["feedback_adjustment"] = 0.0
     recs["management_priority_score"] = (
         recs[score_col] * 0.35
@@ -5012,7 +5261,8 @@ def main() -> None:
     cols = [
         "entity_type", "entity_id", "priority_rank", "management_priority_score",
         "recommendation_score", "ml_next_basket_score", "score_source", "expected_basket_value_score", "missed_opportunity_risk",
-        "execution_readiness", "feedback_adjustment", "recommended_action", "business_reason", "as_of_date", "source_lineage_run_id",
+        "execution_readiness", "campaign_eligible", "eligibility_reason", "feedback_adjustment",
+        "recommended_action", "business_reason", "as_of_date", "source_lineage_run_id",
     ]
     out = DATA_DIR / "outputs"
     recs[cols].to_csv(out / "management_priority_queue.csv", index=False)
@@ -5034,13 +5284,35 @@ cd projects/instacart-recommendation
 uvicorn scripts.draft_query_interface:app --reload --port 8001
 """
 from pathlib import Path
+from typing import Optional
+import json
+import os
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+
+try:
+    import psycopg
+except Exception:  # local CSV fallback can run without PostgreSQL client
+    psycopg = None
+
+try:
+    import redis
+except Exception:  # local CSV fallback can run without Redis client
+    redis = None
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_DIR / "data"
+POSTGRES_DSN = os.getenv("POSTGRES_DSN", "postgresql://postgres:postgres@postgres:5432/postgres")
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 
 app = FastAPI(title="FreshCart Recommendation API (draft)")
+
+def read_csv(path: Path, required: bool = False) -> pd.DataFrame:
+    if not path.exists():
+        if required:
+            raise HTTPException(status_code=503, detail=f"{path.name} not generated yet")
+        return pd.DataFrame()
+    return pd.read_csv(path)
 
 def load_recommendations() -> pd.DataFrame:
     path = DATA_DIR / "outputs" / "recommendation.csv"
@@ -5048,34 +5320,545 @@ def load_recommendations() -> pd.DataFrame:
         raise HTTPException(status_code=503, detail="recommendation.csv not generated yet")
     return pd.read_csv(path)
 
+def load_affinity() -> pd.DataFrame:
+    return read_csv(DATA_DIR / "gold" / "product_affinity_mart.csv", required=True)
+
+def redis_client():
+    if redis is None:
+        return None
+    try:
+        client = redis.from_url(REDIS_URL, decode_responses=True)
+        client.ping()
+        return client
+    except Exception:
+        return None
+
+def cache_key(user_id: int, slot: str, event_id: Optional[str] = None) -> str:
+    if event_id:
+        return f"instacart:recommendations:{slot}:{event_id}:{user_id}"
+    return f"instacart:recommendations:{slot}:{user_id}"
+
+def fetch_redis_items(user_id: int, slot: str, event_id: Optional[str], top_k: int) -> list[dict]:
+    client = redis_client()
+    if client is None:
+        return []
+    payload = client.get(cache_key(user_id, slot, event_id))
+    if not payload:
+        return []
+    data = json.loads(payload)
+    return data.get("items", [])[:top_k]
+
+def fetch_pg_recommendations(user_id: int, top_k: int) -> pd.DataFrame:
+    if psycopg is None:
+        return pd.DataFrame()
+    try:
+        with psycopg.connect(POSTGRES_DSN) as conn:
+            query = """
+                SELECT user_id, recommended_product_id, rank, recommendation_score,
+                       ml_next_basket_score, score_source, reason, as_of_date,
+                       source_lineage_run_id
+                FROM portfolio_instacart.recommendation
+                WHERE user_id = %s
+                ORDER BY rank
+                LIMIT %s
+            """
+            rows = conn.execute(query, (user_id, top_k)).fetchall()
+            cols = [
+                "user_id", "recommended_product_id", "rank", "recommendation_score",
+                "ml_next_basket_score", "score_source", "reason", "as_of_date",
+                "source_lineage_run_id",
+            ]
+            return pd.DataFrame(rows, columns=cols)
+    except Exception:
+        return pd.DataFrame()
+
+def parse_cart_items(cart_items: Optional[str]) -> list[int]:
+    if not cart_items:
+        return []
+    return [int(x.strip()) for x in cart_items.split(",") if x.strip()]
+
+def exclude_recent_exposures(rows: pd.DataFrame, user_id: int, slot: str) -> pd.DataFrame:
+    exposure = read_csv(DATA_DIR / "ops" / "recommendation_exposure_log.csv")
+    if exposure.empty or rows.empty:
+        return rows
+    blocked = set(
+        exposure[(exposure["user_id"] == user_id) & (exposure["slot"] == slot)]["product_id"].astype(int)
+    )
+    product_col = "recommended_product_id" if "recommended_product_id" in rows.columns else "product_id_recommended"
+    return rows[~rows[product_col].astype(int).isin(blocked)]
+
+def items_from_recommendation(rows: pd.DataFrame, top_k: int, source: str) -> list[dict]:
+    if rows.empty:
+        return []
+    rows = rows.sort_values("rank").head(top_k).copy()
+    rows["source"] = source
+    return rows[["recommended_product_id", "rank", "recommendation_score", "reason", "source"]].to_dict(orient="records")
+
+def items_from_affinity(rows: pd.DataFrame, top_k: int, source: str) -> list[dict]:
+    if rows.empty:
+        return []
+    rows = rows.sort_values(["affinity_rank", "co_purchase_count"], ascending=[True, False]).head(top_k).copy()
+    rows["recommendation_score"] = rows["co_purchase_count"] / max(rows["co_purchase_count"].max(), 1)
+    rows["reason"] = "Frequently bought with current intent item"
+    rows["source"] = source
+    rows = rows.rename(columns={"product_id_recommended": "recommended_product_id", "affinity_rank": "rank"})
+    return rows[["recommended_product_id", "rank", "recommendation_score", "reason", "source"]].to_dict(orient="records")
+
 @app.get("/healthz")
 def healthz() -> dict:
     return {"status": "ok"}
 
 @app.get("/recommendations/{user_id}")
-def get_recommendations(user_id: int, top_k: int = 5) -> dict:
-    df = load_recommendations()
-    user_recs = df[df["user_id"] == user_id].sort_values("rank").head(top_k)
-    if user_recs.empty:
-        raise HTTPException(status_code=404, detail=f"no recommendations for user_id={user_id}")
+def get_recommendations(
+    user_id: int,
+    slot: str = Query("campaign", pattern="^(campaign|home|cart|wishlist|event_page)$"),
+    top_k: int = 5,
+    cart_items: Optional[str] = None,
+    event_id: Optional[str] = None,
+) -> dict:
+    redis_items = fetch_redis_items(user_id, slot, event_id, top_k)
+    if redis_items:
+        return {
+            "user_id": user_id,
+            "slot": slot,
+            "source": "redis",
+            "refresh_policy": {
+                "campaign": "weekly_or_before_campaign",
+                "home": "daily_batch_cache",
+                "cart": "on_cart_change",
+                "wishlist": "on_wishlist_event_or_near_real_time",
+                "event_page": "event_start_and_daily_rerank",
+            }[slot],
+            "items": redis_items,
+        }
+
+    if slot in {"campaign", "home"}:
+        user_recs = fetch_pg_recommendations(user_id, top_k)
+        source = "postgres"
+        if user_recs.empty:
+            df = load_recommendations()
+            user_recs = df[df["user_id"] == user_id]
+            source = "recommendation_csv"
+        user_recs = exclude_recent_exposures(user_recs, user_id, slot)
+        items = items_from_recommendation(user_recs, top_k, source=source)
+    elif slot == "cart":
+        df = load_recommendations()
+        cart_product_ids = parse_cart_items(cart_items)
+        if not cart_product_ids:
+            raise HTTPException(status_code=400, detail="cart slot requires cart_items=1,2,3")
+        aff = load_affinity()
+        rows = aff[aff["product_id_anchor"].astype(int).isin(cart_product_ids)]
+        rows = rows[~rows["product_id_recommended"].astype(int).isin(cart_product_ids)]
+        rows = exclude_recent_exposures(rows, user_id, slot)
+        items = items_from_affinity(rows, top_k, source="cart_affinity")
+    elif slot == "wishlist":
+        df = load_recommendations()
+        wishlist = read_csv(DATA_DIR / "ops" / "wishlist_events.csv")
+        if wishlist.empty:
+            user_recs = df[df["user_id"] == user_id]
+            items = items_from_recommendation(user_recs, top_k, source="wishlist_fallback_recommendation_csv")
+        else:
+            intent_products = wishlist[wishlist["user_id"] == user_id]["product_id"].astype(int).tolist()
+            aff = load_affinity()
+            rows = aff[aff["product_id_anchor"].astype(int).isin(intent_products)]
+            rows = exclude_recent_exposures(rows, user_id, slot)
+            items = items_from_affinity(rows, top_k, source="wishlist_affinity")
+    else:
+        if not event_id:
+            raise HTTPException(status_code=400, detail="event_page slot requires event_id")
+        df = load_recommendations()
+        pool = read_csv(DATA_DIR / "ops" / "event_product_pool.csv")
+        if pool.empty:
+            raise HTTPException(status_code=503, detail="event_product_pool.csv is required for event_page slot")
+        event_products = set(pool[pool["event_id"] == event_id]["product_id"].astype(int))
+        user_recs = df[(df["user_id"] == user_id) & (df["recommended_product_id"].astype(int).isin(event_products))]
+        user_recs = exclude_recent_exposures(user_recs, user_id, slot)
+        items = items_from_recommendation(user_recs, top_k, source="event_pool_filtered")
+
+    if not items:
+        raise HTTPException(status_code=404, detail=f"no recommendations for user_id={user_id}, slot={slot}")
     return {
         "user_id": user_id,
-        "as_of_date": user_recs.iloc[0]["as_of_date"],
-        "items": user_recs[["recommended_product_id", "rank", "recommendation_score", "reason"]].to_dict(orient="records"),
+        "slot": slot,
+        "source": items[0].get("source", "unknown"),
+        "refresh_policy": {
+            "campaign": "weekly_or_before_campaign",
+            "home": "daily_batch_cache",
+            "cart": "on_cart_change",
+            "wishlist": "on_wishlist_event_or_near_real_time",
+            "event_page": "event_start_and_daily_rerank",
+        }[slot],
+        "items": items,
     }
 
 @app.get("/affinity/{product_id}")
 def get_affinity(product_id: int, top_k: int = 5) -> dict:
-    path = DATA_DIR / "gold" / "product_affinity_mart.csv"
-    if not path.exists():
-        raise HTTPException(status_code=503, detail="product_affinity_mart not generated yet")
-    aff = pd.read_csv(path)
+    aff = load_affinity()
     rows = aff[aff["product_id_anchor"] == product_id].sort_values("affinity_rank").head(top_k)
     if rows.empty:
         raise HTTPException(status_code=404, detail=f"no affinity for product_id={product_id}")
     return {"product_id_anchor": product_id, "items": rows.to_dict(orient="records")}
+
+@app.get("/recommendation-slots")
+def recommendation_slots() -> dict:
+    return {
+        "slots": [
+            {"slot": "campaign", "input": "recommendation.csv", "refresh": "weekly_or_before_campaign"},
+            {"slot": "home", "input": "recommendation.csv + optional exposure log", "refresh": "daily_batch_cache"},
+            {"slot": "cart", "input": "cart_items + product_affinity_mart", "refresh": "on_cart_change"},
+            {"slot": "wishlist", "input": "wishlist_events.csv + product_affinity_mart", "refresh": "on_wishlist_event"},
+            {"slot": "event_page", "input": "event_product_pool.csv + recommendation.csv", "refresh": "event_start_and_daily_rerank"},
+        ]
+    }
 EOF
 ```
+
+### 6-3-1. Serving infrastructure path — PostgreSQL/Redis/Docker Compose
+
+CSV API 초안은 학습 흐름을 빠르게 확인하기 위한 fallback이다. 고객에게 "앱에서 API로 바로 조회 가능하다"를 보여주려면 같은 산출물을 PostgreSQL serving table과 Redis cache로 올린 뒤, Docker Compose 안의 FastAPI 컨테이너가 Redis 우선, PostgreSQL fallback, CSV fallback 순서로 조회하게 만든다.
+
+#### load_serving_tables.py — PostgreSQL 적재
+
+```bash
+cat > projects/instacart-recommendation/scripts/load_serving_tables.py << 'EOF'
+from pathlib import Path
+import os
+import pandas as pd
+import psycopg
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_DIR / "data"
+POSTGRES_DSN = os.getenv("POSTGRES_DSN", "postgresql://postgres:postgres@postgres:5432/postgres")
+
+RECOMMENDATION_COLS = [
+    "user_id", "recommended_product_id", "rank", "recommendation_score",
+    "ml_next_basket_score", "score_source", "reason", "as_of_date",
+    "source_lineage_run_id",
+]
+
+PRIORITY_COLS = [
+    "entity_type", "entity_id", "priority_rank", "management_priority_score",
+    "recommendation_score", "ml_next_basket_score", "score_source",
+    "expected_basket_value_score", "missed_opportunity_risk", "execution_readiness",
+    "campaign_eligible", "eligibility_reason", "feedback_adjustment",
+    "recommended_action", "business_reason", "as_of_date", "source_lineage_run_id",
+]
+
+def clean(value):
+    if pd.isna(value):
+        return None
+    if hasattr(value, "item"):
+        return value.item()
+    return value
+
+def rows_from_df(df: pd.DataFrame, cols: list[str]) -> list[tuple]:
+    return [tuple(clean(v) for v in row) for row in df[cols].itertuples(index=False, name=None)]
+
+def main() -> None:
+    recs = pd.read_csv(DATA_DIR / "outputs" / "recommendation.csv")
+    queue = pd.read_csv(DATA_DIR / "outputs" / "management_priority_queue.csv")
+
+    with psycopg.connect(POSTGRES_DSN) as conn:
+        conn.execute("create schema if not exists portfolio_instacart")
+        conn.execute("""
+            create table if not exists portfolio_instacart.recommendation (
+              user_id integer,
+              recommended_product_id integer,
+              rank integer,
+              recommendation_score double precision,
+              ml_next_basket_score double precision,
+              score_source text,
+              reason text,
+              as_of_date date,
+              source_lineage_run_id text,
+              primary key (user_id, recommended_product_id)
+            )
+        """)
+        conn.execute("""
+            create table if not exists portfolio_instacart.management_priority_queue (
+              entity_type text,
+              entity_id text,
+              priority_rank integer,
+              management_priority_score double precision,
+              recommendation_score double precision,
+              ml_next_basket_score double precision,
+              score_source text,
+              expected_basket_value_score double precision,
+              missed_opportunity_risk double precision,
+              execution_readiness double precision,
+              campaign_eligible boolean,
+              eligibility_reason text,
+              feedback_adjustment double precision,
+              recommended_action text,
+              business_reason text,
+              as_of_date date,
+              source_lineage_run_id text,
+              primary key (entity_type, entity_id)
+            )
+        """)
+        conn.execute("truncate table portfolio_instacart.recommendation")
+        conn.execute("truncate table portfolio_instacart.management_priority_queue")
+
+        rec_sql = """
+            insert into portfolio_instacart.recommendation
+            (user_id, recommended_product_id, rank, recommendation_score, ml_next_basket_score,
+             score_source, reason, as_of_date, source_lineage_run_id)
+            values (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        """
+        queue_sql = """
+            insert into portfolio_instacart.management_priority_queue
+            (entity_type, entity_id, priority_rank, management_priority_score,
+             recommendation_score, ml_next_basket_score, score_source,
+             expected_basket_value_score, missed_opportunity_risk, execution_readiness,
+             campaign_eligible, eligibility_reason, feedback_adjustment,
+             recommended_action, business_reason, as_of_date, source_lineage_run_id)
+            values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        """
+        with conn.cursor() as cur:
+            cur.executemany(rec_sql, rows_from_df(recs, RECOMMENDATION_COLS))
+            cur.executemany(queue_sql, rows_from_df(queue, PRIORITY_COLS))
+
+    print(f"[OK] postgres loaded recommendation={len(recs)} priority_queue={len(queue)}")
+
+if __name__ == "__main__":
+    main()
+EOF
+```
+
+#### warm_redis_cache.py — Redis slot cache 적재
+
+```bash
+cat > projects/instacart-recommendation/scripts/warm_redis_cache.py << 'EOF'
+from pathlib import Path
+import json
+import os
+import pandas as pd
+import redis
+
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_DIR / "data"
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+
+def clean_item(item: dict) -> dict:
+    cleaned = {}
+    for k, v in item.items():
+        if pd.isna(v):
+            cleaned[k] = None
+        elif hasattr(v, "item"):
+            cleaned[k] = v.item()
+        else:
+            cleaned[k] = v
+    return cleaned
+
+def write_key(client, key: str, items: list[dict], ttl_seconds: int = 86400) -> None:
+    payload = {"items": [clean_item(x) for x in items]}
+    client.set(key, json.dumps(payload, ensure_ascii=False), ex=ttl_seconds)
+
+def rec_items(rows: pd.DataFrame, source: str) -> list[dict]:
+    rows = rows.sort_values("rank").copy()
+    rows["source"] = source
+    return rows[["recommended_product_id", "rank", "recommendation_score", "reason", "source"]].to_dict(orient="records")
+
+def affinity_items(rows: pd.DataFrame, source: str) -> list[dict]:
+    if rows.empty:
+        return []
+    rows = rows.sort_values(["affinity_rank", "co_purchase_count"], ascending=[True, False]).copy()
+    rows["recommendation_score"] = rows["co_purchase_count"] / max(rows["co_purchase_count"].max(), 1)
+    rows["reason"] = "Frequently bought with current intent item"
+    rows["source"] = source
+    rows = rows.rename(columns={"product_id_recommended": "recommended_product_id", "affinity_rank": "rank"})
+    return rows[["recommended_product_id", "rank", "recommendation_score", "reason", "source"]].to_dict(orient="records")
+
+def main() -> None:
+    client = redis.from_url(REDIS_URL, decode_responses=True)
+    recs = pd.read_csv(DATA_DIR / "outputs" / "recommendation.csv")
+    affinity = pd.read_csv(DATA_DIR / "gold" / "product_affinity_mart.csv")
+    written = 0
+
+    for user_id, rows in recs.groupby("user_id"):
+        items = rec_items(rows.head(10), "redis_precomputed")
+        write_key(client, f"instacart:recommendations:campaign:{int(user_id)}", items)
+        write_key(client, f"instacart:recommendations:home:{int(user_id)}", items)
+        written += 2
+
+    wishlist_path = DATA_DIR / "ops" / "wishlist_events.csv"
+    if wishlist_path.exists():
+        wishlist = pd.read_csv(wishlist_path)
+        for user_id, rows in wishlist.groupby("user_id"):
+            anchors = rows["product_id"].astype(int).tolist()
+            candidates = affinity[affinity["product_id_anchor"].astype(int).isin(anchors)]
+            items = affinity_items(candidates.head(10), "redis_wishlist_affinity")
+            if items:
+                write_key(client, f"instacart:recommendations:wishlist:{int(user_id)}", items)
+                written += 1
+
+    event_path = DATA_DIR / "ops" / "event_product_pool.csv"
+    if event_path.exists():
+        event_pool = pd.read_csv(event_path)
+        for event_id, pool_rows in event_pool.groupby("event_id"):
+            product_ids = set(pool_rows["product_id"].astype(int))
+            for user_id, rows in recs.groupby("user_id"):
+                filtered = rows[rows["recommended_product_id"].astype(int).isin(product_ids)]
+                items = rec_items(filtered.head(10), "redis_event_pool")
+                if items:
+                    write_key(client, f"instacart:recommendations:event_page:{event_id}:{int(user_id)}", items)
+                    written += 1
+
+    client.set("instacart:recommendations:cache_status", json.dumps({"status": "warm", "keys_written": written}), ex=86400)
+    print(f"[OK] redis warmed keys={written}")
+
+if __name__ == "__main__":
+    main()
+EOF
+```
+
+#### Docker Compose API service
+
+`study-data-pipeline`의 PostgreSQL/Redis 컨테이너를 재사용하고, 시나리오 API 컨테이너만 override compose로 붙인다.
+
+```bash
+cat > projects/instacart-recommendation/infra/api/Dockerfile << 'EOF'
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY scripts /app/scripts
+CMD ["uvicorn", "scripts.draft_query_interface:app", "--host", "0.0.0.0", "--port", "8001"]
+EOF
+
+cat > projects/instacart-recommendation/infra/api/docker-compose.instacart-api.yml << 'EOF'
+services:
+  instacart-recommendation-api:
+    build:
+      context: ../..
+      dockerfile: infra/api/Dockerfile
+    container_name: portfolio-instacart-recommendation-api
+    environment:
+      POSTGRES_DSN: postgresql://postgres:postgres@postgres:5432/postgres
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ../../data:/app/data
+      - ../../verify:/app/verify
+    ports:
+      - "8001:8001"
+    depends_on:
+      - postgres
+      - redis
+EOF
+```
+
+#### Serving 검증 스크립트
+
+```bash
+cat > projects/instacart-recommendation/verify/verify_serving_postgres.py << 'EOF'
+import os
+import sys
+import psycopg
+
+POSTGRES_DSN = os.getenv("POSTGRES_DSN", "postgresql://postgres:postgres@postgres:5432/postgres")
+
+def scalar(conn, sql: str):
+    return conn.execute(sql).fetchone()[0]
+
+def main() -> None:
+    issues = []
+    with psycopg.connect(POSTGRES_DSN) as conn:
+        rec_count = scalar(conn, "select count(*) from portfolio_instacart.recommendation")
+        queue_count = scalar(conn, "select count(*) from portfolio_instacart.management_priority_queue")
+        duplicate_rank_count = scalar(conn, """
+            select count(*) from (
+              select user_id, rank, count(*) c
+              from portfolio_instacart.recommendation
+              group by user_id, rank
+              having count(*) > 1
+            ) t
+        """)
+    if rec_count <= 0:
+        issues.append("portfolio_instacart.recommendation row 없음")
+    if queue_count <= 0:
+        issues.append("portfolio_instacart.management_priority_queue row 없음")
+    if duplicate_rank_count > 0:
+        issues.append("user_id, rank 중복 존재")
+    if issues:
+        for i in issues:
+            print(f"[FAIL] {i}")
+        sys.exit(1)
+    print(f"[OK] postgres serving validated recommendation={rec_count} priority_queue={queue_count}")
+
+if __name__ == "__main__":
+    main()
+EOF
+
+cat > projects/instacart-recommendation/verify/verify_serving_redis.py << 'EOF'
+import json
+import os
+import sys
+import redis
+
+REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
+
+def main() -> None:
+    client = redis.from_url(REDIS_URL, decode_responses=True)
+    status_raw = client.get("instacart:recommendations:cache_status")
+    issues = []
+    if not status_raw:
+        issues.append("cache_status key 없음")
+    else:
+        status = json.loads(status_raw)
+        if status.get("status") != "warm":
+            issues.append("cache_status가 warm이 아님")
+        if int(status.get("keys_written", 0)) <= 0:
+            issues.append("Redis 추천 key 생성 수가 0")
+    sample_keys = client.keys("instacart:recommendations:*")
+    if not sample_keys:
+        issues.append("instacart 추천 Redis key 없음")
+    if issues:
+        for i in issues:
+            print(f"[FAIL] {i}")
+        sys.exit(1)
+    print(f"[OK] redis serving validated keys={len(sample_keys)}")
+
+if __name__ == "__main__":
+    main()
+EOF
+```
+
+#### Compose 안에서 적재·캐시·API 호출 검증
+
+아래 명령은 `study-data-pipeline` root에서 실행한다. PostgreSQL/Redis 접속 정보가 다르면 compose 파일의 `POSTGRES_DSN`, `REDIS_URL`만 고객 환경에 맞게 바꾼다.
+
+```bash
+cd /c/Users/roadseeker/study/study-data-pipeline
+
+COMPOSE_FILE="../study-scenario-portfolio/projects/instacart-recommendation/infra/api/docker-compose.instacart-api.yml"
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" up -d postgres redis
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" build instacart-recommendation-api
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api \
+  python scripts/load_serving_tables.py
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api \
+  python scripts/warm_redis_cache.py
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api \
+  python verify/verify_serving_postgres.py
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api \
+  python verify/verify_serving_redis.py
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" up -d instacart-recommendation-api
+
+curl http://127.0.0.1:8001/healthz
+curl "http://127.0.0.1:8001/recommendation-slots"
+curl "http://127.0.0.1:8001/recommendations/101?slot=campaign"
+curl "http://127.0.0.1:8001/recommendations/101?slot=home"
+curl "http://127.0.0.1:8001/recommendations/101?slot=cart&cart_items=1,2"
+```
+
+이 경로가 성공하면 학습자는 "추천 결과를 CSV로 만들었다"가 아니라 "추천 결과를 PostgreSQL에 적재하고, Redis에 user/slot cache로 올린 뒤, Docker Compose 안의 API 컨테이너에서 조회했다"까지 설명할 수 있다.
 
 ### 6-4. apply_feedback_loop.py
 
@@ -5096,12 +5879,17 @@ def main() -> None:
     if feedback_path.exists():
         feedback = pd.read_csv(feedback_path)
     else:
-        sample = queue.head(3)[["entity_type", "entity_id"]].copy()
+        sample = queue.head(4)[["entity_type", "entity_id"]].copy()
         sample["feedback_id"] = [str(uuid.uuid4()) for _ in range(len(sample))]
         sample["action_id"] = [f"rec_{i+1}" for i in range(len(sample))]
-        sample["accepted"] = [1, 0, 1]
-        sample["outcome_value"] = [4.50, 0.0, 9.00]
-        sample["operator_note"] = ["Click → cart add", "Exposed but not clicked", "Click → cart add → purchase"]
+        groups = ["treatment", "treatment", "holdout", "holdout"]
+        accepted = [1, 0, 0, 1]
+        outcomes = [4.50, 0.0, 0.0, 3.25]
+        notes = ["Click -> cart add", "Exposed but not clicked", "Holdout for ROI control", "Natural add in holdout"]
+        sample["experiment_group"] = groups[:len(sample)]
+        sample["accepted"] = accepted[:len(sample)]
+        sample["outcome_value"] = outcomes[:len(sample)]
+        sample["operator_note"] = notes[:len(sample)]
         sample["created_at"] = datetime.now(timezone.utc).isoformat()
         feedback = sample
         feedback.to_csv(feedback_path, index=False)
@@ -5153,6 +5941,8 @@ DEFAULT = {
     "active_user_count_with_recommendation": 50000,
     "exposure_rate": 0.40,
     "click_to_cart_rate": 0.05,
+    "holdout_click_to_cart_rate": 0.02,
+    "incremental_click_to_cart_rate": 0.03,
     "incremental_basket_value_per_added_item": 4.50,
     "recommendation_serving_cost": 250.0,
 }
@@ -5162,15 +5952,29 @@ def load_actuals() -> dict:
     if not fb.exists(): return {}
     feedback = pd.read_csv(fb)
     if feedback.empty: return {}
-    actuals = {"click_to_cart_rate": float(feedback["accepted"].mean())}
-    accepted_outcomes = feedback.loc[feedback["accepted"] == 1, "outcome_value"]
+    actuals = {}
+    if "experiment_group" in feedback.columns and {"treatment", "holdout"}.issubset(set(feedback["experiment_group"])):
+        treatment = feedback[feedback["experiment_group"] == "treatment"]
+        holdout = feedback[feedback["experiment_group"] == "holdout"]
+        treatment_rate = float(treatment["accepted"].mean())
+        holdout_rate = float(holdout["accepted"].mean())
+        actuals.update({
+            "click_to_cart_rate": treatment_rate,
+            "holdout_click_to_cart_rate": holdout_rate,
+            "incremental_click_to_cart_rate": max(treatment_rate - holdout_rate, 0.0),
+        })
+        accepted_outcomes = treatment.loc[treatment["accepted"] == 1, "outcome_value"]
+    else:
+        actuals["click_to_cart_rate"] = float(feedback["accepted"].mean())
+        actuals["incremental_click_to_cart_rate"] = actuals["click_to_cart_rate"]
+        accepted_outcomes = feedback.loc[feedback["accepted"] == 1, "outcome_value"]
     if not accepted_outcomes.empty:
         actuals["incremental_basket_value_per_added_item"] = float(accepted_outcomes.mean())
     return actuals
 
 def estimate(a: dict) -> dict:
     lift = (a["active_user_count_with_recommendation"] * a["exposure_rate"]
-            * a["click_to_cart_rate"] * a["incremental_basket_value_per_added_item"])
+            * a["incremental_click_to_cart_rate"] * a["incremental_basket_value_per_added_item"])
     cost = a["recommendation_serving_cost"]
     return {"expected_basket_lift": round(lift, 2), "serving_cost": round(cost, 2), "expected_roi": round(lift - cost, 2)}
 
@@ -5179,7 +5983,8 @@ def main() -> None:
     a = dict(DEFAULT); a.update(actuals)
     r = estimate(a)
     out = DATA_DIR / "outputs"; out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame([{**a, **r, "actuals_source": "feedback" if actuals else "default_assumption"}]).to_csv(out / "roi_estimate.csv", index=False)
+    source = "holdout_feedback" if "holdout_click_to_cart_rate" in actuals else ("feedback" if actuals else "default_assumption")
+    pd.DataFrame([{**a, **r, "actuals_source": source}]).to_csv(out / "roi_estimate.csv", index=False)
     print({**a, **r})
 
 if __name__ == "__main__":
@@ -5242,6 +6047,11 @@ def main() -> None:
     if df["priority_rank"].duplicated().any(): issues.append("priority_rank 중복")
     if not (df["priority_rank"] == range(1, len(df) + 1)).all(): issues.append("priority_rank가 score 내림차순과 불일치")
     if df["recommended_action"].isna().any(): issues.append("recommended_action null")
+    required = {"campaign_eligible", "eligibility_reason", "execution_readiness"}
+    if not required.issubset(df.columns):
+        issues.append(f"운영 eligibility 컬럼 누락: {sorted(required - set(df.columns))}")
+    elif not df["execution_readiness"].between(0, 1).all():
+        issues.append("execution_readiness 0~1 범위 위반")
     if "source_lineage_run_id" not in df.columns or df["source_lineage_run_id"].isna().any():
         issues.append("source_lineage_run_id 누락")
     if issues:
@@ -5269,6 +6079,10 @@ def main() -> None:
     issues = []
     if not set(feedback["entity_id"].astype(str)).issubset(set(queue["entity_id"].astype(str))):
         issues.append("feedback.entity_id가 priority_queue에 없음")
+    if "experiment_group" not in feedback.columns:
+        issues.append("experiment_group 누락")
+    elif not feedback["experiment_group"].isin(["treatment", "holdout"]).all():
+        issues.append("experiment_group은 treatment/holdout만 허용")
     if not feedback["accepted"].isin([0, 1]).all():
         issues.append("accepted 값이 0/1 아님")
     if log.empty:
@@ -5295,8 +6109,8 @@ def main() -> None:
     issues = []
     if roi.empty:
         issues.append("roi_estimate 비어 있음")
-    elif roi.iloc[0].get("actuals_source") not in {"default_assumption", "feedback"}:
-        issues.append("actuals_source가 default_assumption/feedback 중 하나가 아님")
+    elif roi.iloc[0].get("actuals_source") not in {"default_assumption", "feedback", "holdout_feedback"}:
+        issues.append("actuals_source가 default_assumption/feedback/holdout_feedback 중 하나가 아님")
     if issues:
         for i in issues: print(f"[FAIL] {i}")
         sys.exit(1)
@@ -5362,6 +6176,8 @@ def main() -> None:
         f"| active_user_count_with_recommendation | {int(roi['active_user_count_with_recommendation'])} |",
         f"| exposure_rate | {roi['exposure_rate']} |",
         f"| click_to_cart_rate | {roi['click_to_cart_rate']} |",
+        f"| holdout_click_to_cart_rate | {roi['holdout_click_to_cart_rate']} |",
+        f"| incremental_click_to_cart_rate | {roi['incremental_click_to_cart_rate']} |",
         f"| incremental_basket_value_per_added_item | {roi['incremental_basket_value_per_added_item']} |",
         f"| recommendation_serving_cost | {roi['recommendation_serving_cost']} |",
         f"| actuals_source | {roi['actuals_source']} |",
@@ -5373,7 +6189,7 @@ def main() -> None:
         "",
         "## 한계와 다음 단계",
         "- Week 1 baseline은 작은 샘플에서 fallback될 수 있으나, 실데이터에서는 동일 인터페이스로 LogisticRegression baseline을 학습합니다.",
-        "- 노출 로그와 A/B 통제군이 확보되면 click_to_cart_rate와 cannibalization을 실측으로 대체합니다.",
+        "- 노출 로그와 무작위 holdout이 확보되면 incremental_click_to_cart_rate를 실측으로 대체합니다.",
         "- 8~12주차에는 matrix factorization 또는 learning-to-rank로 고도화합니다.",
     ]
     md_path.write_text("\n".join(lines), encoding="utf-8")
@@ -5400,8 +6216,11 @@ FreshCart는 개인화 추천을 통해 장바구니 크기와 반복 구매를 
 
 | Use Case | Action |
 |----------|--------|
-| Basket page | 현재 장바구니와 함께 자주 구매된 상품 노출 |
-| CRM campaign | 반복 구매 가능성이 높은 사용자에게 추천 상품 발송 |
+| Campaign | 주간 `management_priority_queue`를 CRM/푸시 도구에 import |
+| App home | 사용자별 Top N 추천을 Redis/PostgreSQL/API로 조회 |
+| Cart page | 현재 장바구니 상품을 `cart_items`로 받아 보완 상품 노출 |
+| Wishlist | 관심상품 추가 이벤트를 구매 의도 신호로 사용 |
+| Event page | 이벤트 상품 pool 안에서만 개인화 랭킹 |
 | Merchandising | affinity가 높은 상품 조합을 번들/프로모션 후보로 검토 |
 | CS | "왜 이 상품이?" 질문에 reason 컬럼 그대로 답변 |
 
@@ -5417,7 +6236,7 @@ EOF
 
 ### 6-9. 시나리오 2 통합 실행 검증
 
-```powershell
+```bash
 python projects/instacart-recommendation/scripts/ingest_raw.py
 python projects/instacart-recommendation/verify/verify_raw_profile.py
 python projects/instacart-recommendation/scripts/build_bronze.py
@@ -5441,13 +6260,35 @@ python projects/instacart-recommendation/scripts/generate_report_inputs.py
 
 API 초안은 별도 터미널에서 검증한다.
 
-```powershell
+```bash
 cd projects/instacart-recommendation
 uvicorn scripts.draft_query_interface:app --reload --port 8001
 # 다른 터미널에서
 curl http://127.0.0.1:8001/healthz
-curl http://127.0.0.1:8001/recommendations/101
+curl "http://127.0.0.1:8001/recommendation-slots"
+curl "http://127.0.0.1:8001/recommendations/101?slot=campaign"
+curl "http://127.0.0.1:8001/recommendations/101?slot=home"
+curl "http://127.0.0.1:8001/recommendations/101?slot=cart&cart_items=1,2"
+# data/ops synthetic 입력을 만든 경우에만 아래 slot까지 확인한다.
+curl "http://127.0.0.1:8001/recommendations/101?slot=wishlist"
+curl "http://127.0.0.1:8001/recommendations/101?slot=event_page&event_id=spring_sale"
 curl http://127.0.0.1:8001/affinity/1001
+```
+
+PostgreSQL/Redis/Docker Compose serving 경로는 기본 CSV 검증이 끝난 뒤 실행한다. 이 경로는 선택 확장이지만, 포트폴리오 데모에서는 완료하는 것을 권장한다.
+
+```bash
+cd /c/Users/roadseeker/study/study-data-pipeline
+COMPOSE_FILE="../study-scenario-portfolio/projects/instacart-recommendation/infra/api/docker-compose.instacart-api.yml"
+
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" up -d postgres redis
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" build instacart-recommendation-api
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api python scripts/load_serving_tables.py
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api python scripts/warm_redis_cache.py
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api python verify/verify_serving_postgres.py
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" run --rm instacart-recommendation-api python verify/verify_serving_redis.py
+docker compose -f docker-compose.yml -f "$COMPOSE_FILE" up -d instacart-recommendation-api
+curl "http://127.0.0.1:8001/recommendations/101?slot=campaign"
 ```
 
 ### Day 6 완료 기준
@@ -5460,7 +6301,10 @@ curl http://127.0.0.1:8001/affinity/1001
 - recommendation.csv와 management_priority_queue.csv에 `source_lineage_run_id`가 포함됨
 - `next_basket_model_metrics.csv`에 local fallback source와 target Delta feature path가 함께 기록됨
 - `executive_priority_report.md`가 recommendation, priority queue, ML baseline metrics, ROI를 함께 요약
-- FastAPI 초안의 /recommendations/{user_id}와 /affinity/{product_id}가 응답 200
+- FastAPI 초안의 `/recommendations/{user_id}?slot=campaign|home|cart|wishlist|event_page`, `/recommendation-slots`, `/affinity/{product_id}`가 응답 구조를 설명
+- `slot=wishlist`, `slot=event_page`는 `data/ops/` synthetic 입력이 있을 때 검증하고, 없을 때는 기본 campaign/home/cart 경로만 검증해도 Day 6 기본 완료로 인정
+- Serving 확장 완료 기준: `load_serving_tables.py`, `warm_redis_cache.py`, `verify_serving_postgres.py`, `verify_serving_redis.py`가 Docker Compose 컨테이너 안에서 exit 0
+- Docker Compose API 완료 기준: `instacart-recommendation-api` 컨테이너가 `postgres`, `redis`를 백엔드로 사용하고, `/recommendations/{user_id}?slot=campaign` 호출이 Redis 또는 PostgreSQL source로 응답
 - personalization_proposal_memo.md의 Operating Use Cases 표에 4개 이상 use case 포함
 - ROI 산식이 action_feedback 비어 있을 때 default, 차 있을 때 실측으로 자동 대체
 
